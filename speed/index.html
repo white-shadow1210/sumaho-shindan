@@ -80,7 +80,11 @@ h2{font-size:23px;font-weight:800;color:#3F6A5A;line-height:1.35}
 .rank.show{opacity:1;transform:scale(1) rotate(-4deg)}
 
 /* 写真 */
-.speed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grp{font-size:13px;font-weight:800;color:#3F6A5A;margin:14px 0 6px}
+.grp:first-of-type{margin-top:0}
+.speed-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.feel{font-size:14px;font-weight:700;background:#FFF6CF;border:2.5px solid #222222;border-radius:14px;padding:8px 12px;margin-top:6px}
+.feel:empty{display:none}
 .speed-btn{background:#FFFFFF;border:3px solid #222222;border-radius:14px;box-shadow:3px 3px 0 #222222;padding:7px 4px;font-weight:800;font-size:16px;color:#222222;line-height:1.35;transition:transform .08s,box-shadow .08s}
 .speed-btn small{display:block;font-size:11px;font-weight:700;color:#666666}
 .speed-btn.on{background:#3F6A5A;color:#FFFFFF;transform:translate(2px,2px);box-shadow:1px 1px 0 #222222}
@@ -93,12 +97,14 @@ h2{font-size:23px;font-weight:800;color:#3F6A5A;line-height:1.35}
 .photo-status small{display:block;font-size:13px;font-weight:700;color:#555555}
 
 /* SNS */
-.seg{display:flex;gap:12px}
-.seg button{flex:1;background:#FFFFFF;border:3px solid #222222;border-radius:16px;box-shadow:4px 4px 0 #222222;padding:6px 4px;font-weight:800;font-size:16px;color:#222222;line-height:1.35;transition:transform .08s,box-shadow .08s}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg button{background:#FFFFFF;border:3px solid #222222;border-radius:16px;box-shadow:4px 4px 0 #222222;padding:6px 4px;font-weight:800;font-size:16px;color:#222222;line-height:1.35;transition:transform .08s,box-shadow .08s}
 .seg button small{display:block;font-size:11px;font-weight:700;opacity:.85}
 .seg button.on{transform:translate(2px,2px);box-shadow:2px 2px 0 #222222;color:#FFFFFF}
 .seg button.on.limit{background:#D2553A}
 .seg button.on.fast{background:#3F6A5A}
+.seg button.on.mid{background:#C96A2E}
+.seg button.on.loose{background:#B0862A}
 .sns-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
 .link-btn{border:0;background:none;color:#3F6A5A;font-weight:800;font-size:14.5px;padding:4px 0;text-decoration:underline}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -207,7 +213,7 @@ footer b{display:block;font-size:16px;font-weight:800;color:#3F6A5A;margin-top:8
   <section class="panel active" id="panel-race">
     <div class="card">
       <div class="ptitle"><span class="num">1</span><h2>時代別スピードレース</h2></div>
-      <p class="desc">高画質の写真1枚（約3MB）を、4つの速さでいっせいに読み込みます。どれが先にゴールするかな？</p>
+      <p class="desc">高画質の写真1枚（約3MB）を、6つの速さでいっせいに読み込みます。どれが先にゴールするかな？</p>
       <div class="race-clock"><span>スタートから</span><b id="raceClock">0.00秒</b></div>
       <div class="btn-row">
         <button class="btn primary" id="raceStart">レース開始</button>
@@ -215,7 +221,7 @@ footer b{display:block;font-size:16px;font-weight:800;color:#3F6A5A;margin-top:8
       </div>
       <p class="race-msg" id="raceMsg"></p>
       <div id="lanes"></div>
-      <p class="small-note">※速さはその時代の代表的な最大値（理論値）です。かかる時間は、その速さで計算して再現しています。</p>
+      <p class="small-note">※3G・4G・5Gはその時代の代表的な最大値（理論値）、「ふだんの速さ」は実際に出ている速さの目安です。かかる時間は、その速さで計算して再現しています。</p>
     </div>
   </section>
 
@@ -223,10 +229,12 @@ footer b{display:block;font-size:16px;font-weight:800;color:#3F6A5A;margin-top:8
     <div class="card">
       <div class="ptitle"><span class="num">2</span><h2>写真じわじわ体験</h2></div>
       <p class="desc">速さを1つ選ぶと、約3MBの写真を読み込みます。遅いと、写真が上から少しずつしか出てきません。</p>
-      <div class="speed-grid" id="speedGrid"></div>
+      <p class="grp">速度制限のとき</p><div class="speed-grid" id="gridLimit"></div>
+      <p class="grp">ふだん・むかしの速さ</p><div class="speed-grid" id="gridNormal"></div>
       <div class="photo-frame"><canvas id="photoCanvas" width="1200" height="900"></canvas></div>
       <div class="mini"><div id="photoBar"></div></div>
       <div class="photo-status" id="photoStatus">上のボタンで速さを選んでね</div>
+      <p class="feel" id="photoFeel"></p>
       <button class="btn danger" id="giveup" style="display:none">ギブアップ（中断する）</button>
     </div>
   </section>
@@ -234,16 +242,18 @@ footer b{display:block;font-size:16px;font-weight:800;color:#3F6A5A;margin-top:8
   <section class="panel" id="panel-sns">
     <div class="card">
       <div class="ptitle"><span class="num">3</span><h2>SNSイライラ体験</h2></div>
-      <p class="desc">SNSのタイムラインを開いたところを再現します。「速度制限中」と「5G」を切りかえて、くらべてみてください。</p>
+      <p class="desc">SNSのタイムラインを開いたところを再現します。速さを切りかえて、くらべてみてください。</p>
       <div class="seg" id="snsSeg">
-        <button class="limit on" data-mode="limit">速度制限中<small>128kbps</small></button>
-        <button class="fast" data-mode="fast">5G<small>2.7Gbps</small></button>
+        <button class="limit on" data-mode="limit">制限きびしめ<small>128kbps</small></button>
+        <button class="mid" data-mode="mid">制限中くらい<small>300kbps</small></button>
+        <button class="loose" data-mode="loose">制限ゆるめ<small>1Mbps</small></button>
+        <button class="fast" data-mode="fast">ふだんの速さ<small>約100Mbps</small></button>
       </div>
       <div class="sns-meta"><span id="snsClock">開いてから 0.0秒</span><button class="link-btn" id="snsReload">もう一度開く</button></div>
       <div class="chips" id="snsChips"></div>
 
       <div class="phone">
-        <div class="phone-bar"><span>タイムライン</span><span class="mode-tag" id="snsTag" style="background:#D2553A">速度制限中</span></div>
+        <div class="phone-bar"><span>タイムライン</span><span class="mode-tag" id="snsTag" style="background:#D2553A">128kbps</span></div>
 
         <article class="post">
           <div class="post-head"><canvas class="avatar" width="80" height="80"></canvas><div class="post-name sns-txt pending">はるか<span class="post-time">2時間前</span></div></div>
@@ -298,17 +308,29 @@ footer b{display:block;font-size:16px;font-weight:800;color:#3F6A5A;margin-top:8
       <tr><th>時代</th><th>速さ</th><th>写真1枚（3MB）</th></tr>
       <tr><td>2001年・3G</td><td>384kbps</td><td>約1分</td></tr>
       <tr><td>2012年・4G</td><td>75Mbps</td><td>約0.3秒</td></tr>
-      <tr><td>いま・5G</td><td>2.7Gbps</td><td>約0.01秒</td></tr>
-      <tr class="slow"><td>速度制限中</td><td>128kbps</td><td>約3分</td></tr>
+      <tr><td>いま・5G（最大）</td><td>2.7Gbps</td><td>約0.01秒</td></tr>
+      <tr><td>いま・ふだん</td><td>約100Mbps</td><td>約0.2秒</td></tr>
+      <tr class="slow"><td>制限ゆるめ</td><td>1Mbps</td><td>約24秒</td></tr>
+      <tr class="slow"><td>制限中くらい</td><td>300kbps</td><td>約1分20秒</td></tr>
+      <tr class="slow"><td>制限きびしめ</td><td>128kbps</td><td>約3分</td></tr>
     </table></div>
 
     <div class="box">
       <h3>表示している速さについて</h3>
       <ul>
-        <li>その時代の代表的な「最大の速さ（理論値）」を使っています。</li>
-        <li>実際の速さは、場所・時間帯・混み具合・スマホの機種などで変わり、これより遅くなるのがふつうです。</li>
-        <li>速度制限中の速さは、契約しているプランによって違います（128kbps・300kbps・1Mbpsなど）。</li>
+        <li>3G・4G・5Gは、その時代の代表的な「最大の速さ（理論値）」です。</li>
+        <li>「ふだんの速さ（約100Mbps）」は、いまのスマホで実際に出ている速さのおおよその目安です。場所・時間帯・混み具合・機種で大きく変わり、昼休みの時間帯などはもっと遅くなることもあります。</li>
       </ul>
+    </div>
+
+    <div class="box">
+      <h3>速度制限中の速さと、できることの目安</h3>
+      <ul>
+        <li><b>1Mbps</b>：SNSやニュース、標準画質の動画、音楽はおおむね大丈夫</li>
+        <li><b>300kbps</b>：文字中心のサイト・LINE・地図はなんとか。写真の多いSNSや動画はきびしい</li>
+        <li><b>128〜200kbps</b>：LINEの文字やバーコード決済など、最低限のことだけ</li>
+      </ul>
+      <p style="margin-top:6px">制限中の速さはプランによって違います。1Mbpsや300kbpsのプランでも、たくさん使うと、さらに128kbpsまで落ちる「二段階の制限」があることもあります。</p>
     </div>
 
     <div class="box">
@@ -359,6 +381,11 @@ function fmtRemain(s){
   if(c<60) return '約'+c+'秒';
   const m=Math.floor(c/60), r=c-m*60;
   return '約'+m+'分'+(r?r+'秒':'');
+}
+function fmtBps(b){
+  if(b>=1e9) return (b/1e9)+'Gbps';
+  if(b>=1e6) return (b/1e6)+'Mbps';
+  return (b/1e3)+'kbps';
 }
 function fmtClock(s){
   const t=Math.floor(s);const m=Math.floor(t/60);const r=t-m*60;
@@ -492,10 +519,12 @@ const RACE_BYTES=3000000;
 const lanes=[
   {era:'2001年',name:'3G',sub:'ケータイでネットが広まったころ',bps:384e3,label:'384kbps',color:'#9A6B3F',say:'約1分。ちょっと長い…'},
   {era:'2012年',name:'4G（LTE）',sub:'スマホが一気に広まったころ',bps:75e6,label:'75Mbps',color:'#4F7FA8',say:'まばたき2〜3回ぶん'},
-  {era:'いま',name:'5G',sub:'いちばん新しい通信',bps:2.7e9,label:'2.7Gbps',color:'#3F6A5A',say:'まばたきより速い！'},
-  {era:'いま',name:'速度制限中',sub:'ギガを使い切ったとき',bps:128e3,label:'128kbps',color:'#D2553A',say:'カップ麺ができるくらい（約3分）'}
+  {era:'いま',name:'5G（最大）',sub:'条件がそろったときの最大の速さ',bps:2.7e9,label:'2.7Gbps',color:'#3F6A5A',say:'まばたきより速い！'},
+  {era:'いま',name:'ふだんの速さ',sub:'実際に出ている速さの目安',bps:100e6,label:'約100Mbps',color:'#5E8C6A',say:'まばたき2回ぶんくらい'},
+  {era:'いま',name:'制限中（ゆるめ）',sub:'1Mbpsに制限されるプラン',bps:1e6,label:'1Mbps',color:'#E08F3D',say:'約24秒。待てなくはない…'},
+  {era:'いま',name:'速度制限中',sub:'ギガを使い切ったとき（いちばん遅い）',bps:128e3,label:'128kbps',color:'#D2553A',say:'カップ麺ができるくらい（約3分）'}
 ];
-const rankColors=['#E08F3D','#3F6A5A','#9A6B3F','#777777'];
+const rankColors=['#E08F3D','#3F6A5A','#9A6B3F','#777777','#777777','#777777'];
 const laneWrap=$('#lanes');
 lanes.forEach(L=>{
   L.total=RACE_BYTES*8/L.bps;
@@ -536,11 +565,12 @@ function raceTick(now){
     L.box.classList.add('done');
   });
   raceClock.textContent=fmtSec(el);
-  if(raceRank===2 && !raceMsg.dataset.mid){raceMsg.dataset.mid='1';raceMsg.textContent='5Gと4Gは、もうゴール！ 残りはまだまだかかります…';}
+  const midMsg={3:'速い3つは、もうゴール！ 残りはまだかかります…',4:'1Mbpsもゴール（約24秒）。残るは2001年の3Gと128kbps…',5:'3Gもゴール（約1分）。最後は128kbps…まだまだです'};
+  if(midMsg[raceRank] && raceMsg.dataset.mid!==String(raceRank)){raceMsg.dataset.mid=String(raceRank);raceMsg.textContent=midMsg[raceRank];}
   if(raceRank<lanes.length){raceRAF=requestAnimationFrame(raceTick);}
   else{
     raceRunning=false;raceBtn.disabled=false;raceBtn.textContent='もう一度';
-    raceMsg.textContent='全員ゴール！ 5Gと速度制限中では、約2万倍の差がありました。';
+    raceMsg.textContent='全員ゴール！ 5Gの最大と128kbpsでは、約2万倍の差がありました。';
   }
 }
 raceBtn.addEventListener('click',()=>{
@@ -554,11 +584,14 @@ $('#raceReset').addEventListener('click',()=>{raceResetUI();raceMsg.dataset.mid=
 /* ===== 2. 写真じわじわ体験 ===== */
 const PHOTO_BYTES=3000000;
 const speeds=[
-  {label:'128kbps',sub:'速度制限中',bps:128e3},
-  {label:'384kbps',sub:'2001年の3G',bps:384e3},
-  {label:'1Mbps',sub:'ゆるめの制限',bps:1e6},
-  {label:'4G',sub:'75Mbps',bps:75e6},
-  {label:'5G',sub:'2.7Gbps',bps:2.7e9}
+  {g:'limit',label:'128k',sub:'きびしめ',bps:128e3,feel:'できるのは、LINEの文字やお店のバーコード決済くらい。'},
+  {g:'limit',label:'200k',sub:'格安SIM',bps:200e3,feel:'128kbpsとほぼ同じ。文字が中心ならなんとか。'},
+  {g:'limit',label:'300k',sub:'中くらい',bps:300e3,feel:'文字中心のサイト・LINE・地図はなんとか。写真や動画はきびしい。'},
+  {g:'limit',label:'1M',sub:'ゆるめ',bps:1e6,feel:'SNSや標準画質の動画なら、おおむね見られる。'},
+  {g:'normal',label:'3G',sub:'2001年',bps:384e3,feel:'2001年のケータイの最大の速さ。いまの制限中（300kbps）と同じくらい。'},
+  {g:'normal',label:'4G',sub:'2012年',bps:75e6,feel:'2012年ごろの4Gの最大の速さ。写真も動画もサクサク。'},
+  {g:'normal',label:'ふだん',sub:'約100M',bps:100e6,feel:'いまのスマホで実際に出ている速さの目安。場所や時間で大きく変わる。'},
+  {g:'normal',label:'5G',sub:'最大',bps:2.7e9,feel:'条件がそろったときの最大の速さ（理論値）。'}
 ];
 const pc=$('#photoCanvas'),pg=pc.getContext('2d');const PW=pc.width,PH=pc.height;
 const pStatus=$('#photoStatus'),pBar=$('#photoBar'),giveBtn=$('#giveup');
@@ -577,8 +610,8 @@ function drawPhoto(p,idleText){
   }
 }
 drawPhoto(0,'速さを選んでね');
-const grid=$('#speedGrid');
 speeds.forEach(s=>{
+  const grid=s.g==='limit'?$('#gridLimit'):$('#gridNormal');
   const b=document.createElement('button');b.className='speed-btn';
   b.innerHTML=s.label+'<small>'+s.sub+'</small>';
   b.addEventListener('click',()=>{$$('.speed-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');photoStart(s);});
@@ -586,6 +619,7 @@ speeds.forEach(s=>{
 });
 function photoStart(s){
   cancelAnimationFrame(pRAF);pSpeed=s;pRunning=true;pT0=performance.now();
+  $('#photoFeel').textContent='体感の目安：'+s.feel;
   giveBtn.style.display='block';pRAF=requestAnimationFrame(photoTick);
 }
 function photoTick(now){
@@ -594,7 +628,7 @@ function photoTick(now){
   const p=Math.min(1,el/total);
   drawPhoto(p);pBar.style.width=(p*100).toFixed(2)+'%';
   if(p<1){
-    pStatus.innerHTML='いまの速さ（'+pSpeed.label+'）だと、あと'+fmtRemain(total-el)+'かかります<small>'+fmtSec(el)+'経過・'+Math.floor(p*100)+'%</small>';
+    pStatus.innerHTML='いまの速さ（'+fmtBps(pSpeed.bps)+'）だと、あと'+fmtRemain(total-el)+'かかります<small>'+fmtSec(el)+'経過・'+Math.floor(p*100)+'%</small>';
     pRAF=requestAnimationFrame(photoTick);
   }else{
     pRunning=false;giveBtn.style.display='none';
@@ -703,13 +737,19 @@ function onItemDone(it){
   if(it.key==='avatar') avatars.forEach((cv,i)=>drawAvatar(cv,i,true));
   if(media[it.key]) media[it.key].classList.add('loaded');
 }
+const MODES={
+  limit:{bps:128e3,tag:'128kbps',color:'#D2553A',hint:'文字はすぐ出るのに、写真や動画の枠はグルグルのまま…。これが速度制限中の「あるある」です。動画は少し再生しては止まります。'},
+  mid:{bps:300e3,tag:'300kbps',color:'#C96A2E',hint:'128kbpsよりは少しまし。でも写真はしばらく待たされ、動画は止まりがちです。'},
+  loose:{bps:1e6,tag:'1Mbps',color:'#B0862A',hint:'写真は数秒で表示。低画質の動画なら、最初に少し待てば止まらずに見られます。'},
+  fast:{bps:100e6,tag:'約100Mbps',color:'#3F6A5A',hint:'開いた瞬間に、文字も写真も動画もぜんぶ表示。動画も止まらずに再生できます。'}
+};
 function snsStart(){
-  S.bps=S.mode==='limit'?128e3:2.7e9;
+  const M=MODES[S.mode];
+  S.bps=M.bps;
   S.t0=performance.now();S.last=S.t0;S.playhead=0;S.playing=false;S.started=false;S.stalls=0;S.allDoneAt=0;
   snsResetDom();
-  const lim=S.mode==='limit';
-  snsTag.textContent=lim?'速度制限中':'5G';snsTag.style.background=lim?'#D2553A':'#3F6A5A';
-  snsHint.textContent=lim?'文字はすぐ出るのに、写真や動画の枠はグルグルのまま…。これが速度制限中の「あるある」です。動画は少し再生しては止まります。':'開いた瞬間に、文字も写真も動画もぜんぶ表示。動画も止まらずに再生できます。';
+  snsTag.textContent=M.tag;snsTag.style.background=M.color;
+  snsHint.textContent=M.hint;
   if(!S.looping){S.looping=true;requestAnimationFrame(snsTick);}
 }
 function snsTick(now){

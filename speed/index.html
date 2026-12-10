@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマホの速さ タイムトラベル｜街のスマホ相談士</title>
+<meta name="claude:search" content="スマホの通信速度の進化を疑似体験できる体験型ページ。3G・4G・5G・速度制限中の速さで写真の読み込みレース、写真が上から少しずつ表示される体験、SNSタイムラインの読み込み比較ができる。イエローと深緑の明るいデザインで、スマホ講座やイベント向けの通信スピード体験サイト。">
+<meta name="description" content="2001年の3Gから今の5G、そして速度制限中まで。同じ写真1枚の読み込みで、スマホの通信速度の進化を体験できるサイトです。">
+<meta name="theme-color" content="#3F6A5A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;background:#EFD44D;color:#222222;font-weight:500;line-height:1.8;letter-spacing:.04em;font-size:16px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+button{font-family:inherit;cursor:pointer;letter-spacing:.04em}
+
+/* ヘッダー */
+.site{background:#3F6A5A;border-bottom:4px solid #222222}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:#FFFFFF;font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap}
+.logo{position:relative;width:36px;height:36px;border-radius:50%;border:2px solid #FFFFFF;background:conic-gradient(#3E9A6B,#9CCB4A,#F2C94C,#E08F3D,#D96B4A,#3E9A6B)}
+.logo:after{content:"";position:absolute;left:8px;top:8px;width:16px;height:16px;border-radius:50%;background:#FFFFFF}
+.cta{background:#E08F3D;color:#FFFFFF;font-weight:800;font-size:14px;border:3px solid #222222;border-radius:999px;padding:4px 16px;box-shadow:3px 3px 0 #222222;text-decoration:none;white-space:nowrap}
+
+/* ヒーロー */
+.hero{padding:30px 0 26px}
+.tag{display:inline-block;background:#3F6A5A;color:#F7E58A;font-weight:800;font-size:13px;border-radius:8px;padding:2px 12px}
+.hero h1{font-size:36px;font-weight:800;color:#3F6A5A;line-height:1.3;margin-top:12px;letter-spacing:.02em}
+.lead{font-weight:700;margin-top:12px;font-size:15.5px}
+.units{margin-top:18px;background:#FFFDF4;border:3px solid #222222;border-radius:18px;box-shadow:5px 5px 0 #222222;padding:10px 16px;font-size:14px}
+.units summary{font-weight:800;color:#3F6A5A;cursor:pointer}
+.units p{margin-top:6px}
+
+/* タブ */
+.tabs{position:sticky;top:0;z-index:20;background:#EFD44D;border-top:3px solid #222222;border-bottom:3px solid #222222}
+.tabs .wrap{display:flex;gap:10px;padding:10px 18px 13px}
+.tab{flex:1;background:#FFFDF4;border:3px solid #222222;border-radius:16px;box-shadow:4px 4px 0 #222222;padding:5px 4px;font-weight:800;font-size:16px;color:#3F6A5A;line-height:1.35;transition:transform .1s,box-shadow .1s}
+.tab small{display:block;font-size:11px;font-weight:700;color:#666666}
+.tab.active{background:#3F6A5A;color:#FFFFFF;transform:translate(2px,2px);box-shadow:2px 2px 0 #222222}
+.tab.active small{color:#F7E58A}
+
+/* 共通 */
+.panel{display:none;padding:26px 0 8px}
+.panel.active{display:block}
+.card{background:#FFFDF4;border:3px solid #222222;border-radius:24px;box-shadow:8px 8px 0 #222222;padding:20px 18px 22px}
+.ptitle{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:#E08F3D;border:3px solid #222222;color:#FFFFFF;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+h2{font-size:23px;font-weight:800;color:#3F6A5A;line-height:1.35}
+.desc{font-size:15px;margin-bottom:16px}
+.btn-row{display:flex;gap:12px;margin:14px 0 6px}
+.btn{display:block;width:100%;border:3px solid #222222;border-radius:16px;padding:11px 10px;font-weight:800;font-size:17px;box-shadow:4px 4px 0 #222222;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #222222}
+.btn.primary{background:#E08F3D;color:#FFFFFF}
+.btn.primary:disabled{background:#EDBE8C;transform:translate(2px,2px);box-shadow:2px 2px 0 #222222}
+.btn.ghost{background:#FFFDF4;color:#222222;flex:0 0 34%}
+.btn.danger{background:#FFFDF4;color:#C8462F;margin-top:14px}
+.small-note{font-size:12.5px;color:#555555;margin-top:16px}
+
+/* レース */
+.race-clock{display:flex;align-items:baseline;justify-content:center;gap:10px;background:#3F6A5A;color:#FFFFFF;border:3px solid #222222;border-radius:18px;padding:8px;font-variant-numeric:tabular-nums}
+.race-clock span{font-size:13px;font-weight:700}
+.race-clock b{font-size:30px;font-weight:800;color:#F7E58A}
+.race-msg{font-size:15px;font-weight:800;color:#3F6A5A;text-align:center;min-height:1.6em;margin-top:8px}
+.lane{position:relative;background:#FFFFFF;border:3px solid #222222;border-radius:18px;box-shadow:4px 4px 0 #222222;padding:12px 14px 10px;margin-top:18px}
+.lane.done{background:#F4F9EE}
+.lane-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lane-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800}
+.era{font-size:11.5px;color:#FFFFFF;border:2px solid #222222;border-radius:8px;padding:0 8px;font-weight:800;white-space:nowrap}
+.lane-speed{font-size:14px;font-weight:800;white-space:nowrap}
+.lane-sub{font-size:12.5px;color:#555555;margin:0 0 8px}
+.track{height:20px;background:#F6EDC9;border:2.5px solid #222222;border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0}
+.lane-foot{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.lane-note{font-size:14px;color:#3F6A5A;font-weight:800}
+.lane-note:empty{display:none}
+.rank{position:absolute;top:-15px;right:12px;color:#FFFFFF;font-weight:800;font-size:14px;border:3px solid #222222;border-radius:999px;padding:0 12px;opacity:0;transform:scale(.6) rotate(-6deg);transition:opacity .25s,transform .25s}
+.rank.show{opacity:1;transform:scale(1) rotate(-4deg)}
+
+/* 写真 */
+.speed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.speed-btn{background:#FFFFFF;border:3px solid #222222;border-radius:14px;box-shadow:3px 3px 0 #222222;padding:7px 4px;font-weight:800;font-size:16px;color:#222222;line-height:1.35;transition:transform .08s,box-shadow .08s}
+.speed-btn small{display:block;font-size:11px;font-weight:700;color:#666666}
+.speed-btn.on{background:#3F6A5A;color:#FFFFFF;transform:translate(2px,2px);box-shadow:1px 1px 0 #222222}
+.speed-btn.on small{color:#F7E58A}
+.photo-frame{margin-top:18px;border:3px solid #222222;border-radius:18px;overflow:hidden;background:#FFF8DC;line-height:0}
+.photo-frame canvas{width:100%;height:auto;display:block}
+.mini{height:16px;background:#F6EDC9;border:2.5px solid #222222;border-radius:999px;overflow:hidden;margin-top:12px}
+.mini div{height:100%;width:0;background:#E08F3D}
+.photo-status{margin-top:10px;font-size:16px;font-weight:800;text-align:center;min-height:3.4em}
+.photo-status small{display:block;font-size:13px;font-weight:700;color:#555555}
+
+/* SNS */
+.seg{display:flex;gap:12px}
+.seg button{flex:1;background:#FFFFFF;border:3px solid #222222;border-radius:16px;box-shadow:4px 4px 0 #222222;padding:6px 4px;font-weight:800;font-size:16px;color:#222222;line-height:1.35;transition:transform .08s,box-shadow .08s}
+.seg button small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.seg button.on{transform:translate(2px,2px);box-shadow:2px 2px 0 #222222;color:#FFFFFF}
+.seg button.on.limit{background:#D2553A}
+.seg button.on.fast{background:#3F6A5A}
+.sns-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.link-btn{border:0;background:none;color:#3F6A5A;font-weight:800;font-size:14.5px;padding:4px 0;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;font-weight:700;border:2px solid #222222;border-radius:999px;padding:1px 10px;background:#FFFFFF;font-variant-numeric:tabular-nums}
+.chip.ok{background:#DCEBD9;color:#2F5444}
+.chip.load{background:#FBDCCB;color:#A33A22}
+.phone{max-width:440px;margin:16px auto 0;border:3px solid #222222;border-radius:24px;box-shadow:6px 6px 0 #222222;overflow:hidden;background:#FFFFFF}
+.phone-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:3px solid #222222;background:#FFFDF4;font-size:15px;font-weight:800}
+.mode-tag{font-size:12px;font-weight:800;color:#FFFFFF;border:2px solid #222222;border-radius:999px;padding:0 10px}
+.post{padding:12px 14px 14px;border-bottom:2px solid #EFE6C8}
+.post:last-child{border-bottom:0}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.avatar{width:42px;height:42px;border-radius:50%;flex:0 0 42px;border:2px solid #222222}
+.post-name{font-size:14.5px;font-weight:800;line-height:1.3}
+.post-time{display:block;font-size:11.5px;color:#888888;font-weight:500}
+.post-text{font-size:14.5px;margin-bottom:8px}
+.pending{color:transparent;background:#EFE6C8;border-radius:6px}
+.pending .post-time{color:transparent}
+.media{position:relative;border:2px solid #222222;border-radius:14px;overflow:hidden;background:#FFF8DC;line-height:0}
+.media canvas{width:100%;height:auto;display:block;opacity:0;transition:opacity .4s}
+.media.loaded canvas,.media.video canvas{opacity:1}
+.loading{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.4;font-size:12.5px;font-weight:700;color:#555555}
+.media.loaded .loading{display:none}
+.spinner{width:32px;height:32px;border-radius:50%;border:4px solid #F0DFA6;border-top-color:#E08F3D;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vstat{font-size:12.5px;font-weight:700;color:#555555;margin-top:6px;font-variant-numeric:tabular-nums}
+.linkcard{border:2px solid #222222;border-radius:14px;overflow:hidden}
+.linkcard .media{border:0;border-bottom:2px solid #222222;border-radius:0}
+.linkcard-title{padding:8px 12px;font-size:14px;font-weight:800;line-height:1.5}
+.linkcard-title small{display:block;font-size:11px;color:#888888;font-weight:500}
+.post-foot{font-size:12px;color:#888888;margin-top:8px}
+.sns-hint{margin-top:20px;font-size:14.5px;font-weight:700;background:#FFF6CF;border:2.5px solid #222222;border-radius:16px;padding:10px 14px}
+
+/* まとめ（緑の帯） */
+.summary{background:#3F6A5A;border-top:4px solid #222222;border-bottom:4px solid #222222;margin-top:44px;padding:40px 0 46px}
+.summary .tag{background:#EFD44D;color:#222222}
+.big{font-size:32px;font-weight:800;color:#FFFFFF;line-height:1.35;margin:12px 0 22px}
+.point{display:flex;gap:14px;background:#FFFDF4;border:3px solid #222222;border-radius:22px;box-shadow:6px 6px 0 #222222;padding:16px;margin-bottom:18px}
+.point b{display:block;font-size:17px;font-weight:800;color:#3F6A5A;line-height:1.5;margin-bottom:2px}
+.point p{font-size:14.5px}
+.tbl{background:#FFFDF4;border:3px solid #222222;border-radius:22px;box-shadow:6px 6px 0 #222222;overflow:hidden;margin:26px 0 18px}
+.tbl table{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{padding:10px 10px;text-align:left;border-bottom:2px solid #EFE6C8}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:#EFD44D;font-size:13px;font-weight:800;border-bottom:3px solid #222222}
+.tbl td:last-child{font-weight:800;white-space:nowrap}
+.tbl tr.slow td{color:#C8462F;font-weight:800}
+.box{background:#FFFDF4;border:3px solid #222222;border-radius:22px;box-shadow:6px 6px 0 #222222;padding:16px 18px;margin-top:18px;font-size:14.5px}
+.box h3{font-size:16px;font-weight:800;color:#3F6A5A;margin-bottom:4px}
+.box ul{padding-left:1.2em}
+.box li{margin-top:3px}
+
+/* 相談の案内 */
+.ask{padding:40px 0 10px;text-align:center}
+.ask h2{font-size:26px}
+.ask p{font-weight:700;margin:10px 0 18px}
+.ask .btn{display:inline-block;width:auto;padding:12px 30px;text-decoration:none}
+footer{text-align:center;font-size:12.5px;font-weight:700;padding:30px 0 44px}
+footer b{display:block;font-size:16px;font-weight:800;color:#3F6A5A;margin-top:8px}
+
+@media (min-width:700px){
+  .hero{padding:44px 0 34px}
+  .hero h1{font-size:54px}
+  .big{font-size:44px}
+  .card{padding:26px 28px 28px}
+  h2{font-size:26px}
+}
+@media (max-width:380px){
+  .brand{font-size:15px}
+  .hero h1{font-size:31px}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <span class="brand"><span class="logo"></span>街のスマホ相談士</span>
+    <a class="cta" href="https://line.me/R/ti/p/@281jfkpu" target="_blank" rel="noopener">LINEで相談</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">通信スピード体験</span>
+    <h1>スマホの速さ、<br>タイムトラベル。</h1>
+    <p class="lead">同じ写真1枚を、むかしの速さ・いまの速さで読み込んだらどうなる？ ボタンを押して、たしかめてみてください。</p>
+    <details class="units">
+      <summary>「kbps」「Mbps」「Gbps」ってなに？</summary>
+      <p>1秒間にどれだけのデータを運べるか、をあらわす「速さの単位」です。数字が大きいほど速くなります。</p>
+      <p>1Gbps ＝ 1,000Mbps ＝ 1,000,000kbps</p>
+    </details>
+  </div>
+</section>
+
+<nav class="tabs">
+  <div class="wrap">
+    <button class="tab active" data-tab="race">レース<small>時代くらべ</small></button>
+    <button class="tab" data-tab="photo">写真<small>じわじわ表示</small></button>
+    <button class="tab" data-tab="sns">SNS<small>イライラ体験</small></button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="panel active" id="panel-race">
+    <div class="card">
+      <div class="ptitle"><span class="num">1</span><h2>時代別スピードレース</h2></div>
+      <p class="desc">高画質の写真1枚（約3MB）を、4つの速さでいっせいに読み込みます。どれが先にゴールするかな？</p>
+      <div class="race-clock"><span>スタートから</span><b id="raceClock">0.00秒</b></div>
+      <div class="btn-row">
+        <button class="btn primary" id="raceStart">レース開始</button>
+        <button class="btn ghost" id="raceReset">リセット</button>
+      </div>
+      <p class="race-msg" id="raceMsg"></p>
+      <div id="lanes"></div>
+      <p class="small-note">※速さはその時代の代表的な最大値（理論値）です。かかる時間は、その速さで計算して再現しています。</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-photo">
+    <div class="card">
+      <div class="ptitle"><span class="num">2</span><h2>写真じわじわ体験</h2></div>
+      <p class="desc">速さを1つ選ぶと、約3MBの写真を読み込みます。遅いと、写真が上から少しずつしか出てきません。</p>
+      <div class="speed-grid" id="speedGrid"></div>
+      <div class="photo-frame"><canvas id="photoCanvas" width="1200" height="900"></canvas></div>
+      <div class="mini"><div id="photoBar"></div></div>
+      <div class="photo-status" id="photoStatus">上のボタンで速さを選んでね</div>
+      <button class="btn danger" id="giveup" style="display:none">ギブアップ（中断する）</button>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-sns">
+    <div class="card">
+      <div class="ptitle"><span class="num">3</span><h2>SNSイライラ体験</h2></div>
+      <p class="desc">SNSのタイムラインを開いたところを再現します。「速度制限中」と「5G」を切りかえて、くらべてみてください。</p>
+      <div class="seg" id="snsSeg">
+        <button class="limit on" data-mode="limit">速度制限中<small>128kbps</small></button>
+        <button class="fast" data-mode="fast">5G<small>2.7Gbps</small></button>
+      </div>
+      <div class="sns-meta"><span id="snsClock">開いてから 0.0秒</span><button class="link-btn" id="snsReload">もう一度開く</button></div>
+      <div class="chips" id="snsChips"></div>
+
+      <div class="phone">
+        <div class="phone-bar"><span>タイムライン</span><span class="mode-tag" id="snsTag" style="background:#D2553A">速度制限中</span></div>
+
+        <article class="post">
+          <div class="post-head"><canvas class="avatar" width="80" height="80"></canvas><div class="post-name sns-txt pending">はるか<span class="post-time">2時間前</span></div></div>
+          <p class="post-text sns-txt pending">朝の海、きれいだった〜！早起きしてよかった。</p>
+          <div class="media" id="m-img1"><canvas width="800" height="600"></canvas><div class="loading"><div class="spinner"></div><span class="ml">待機中</span></div></div>
+          <div class="post-foot sns-txt pending">いいね 128 ・ コメント 12</div>
+        </article>
+
+        <article class="post">
+          <div class="post-head"><canvas class="avatar" width="80" height="80"></canvas><div class="post-name sns-txt pending">まちの動画チャンネル<span class="post-time">5時間前</span></div></div>
+          <p class="post-text sns-txt pending">波の音でひと休み。15秒のいやし動画です。</p>
+          <div class="media video"><canvas id="videoCanvas" width="640" height="360"></canvas></div>
+          <div class="vstat" id="vstat">再生 0:00 / 0:15</div>
+        </article>
+
+        <article class="post">
+          <div class="post-head"><canvas class="avatar" width="80" height="80"></canvas><div class="post-name sns-txt pending">まちのニュース<span class="post-time">1日前</span></div></div>
+          <p class="post-text sns-txt pending">今夜は空気がすんで、星がよく見えそう。おすすめの観察のコツをまとめました。</p>
+          <div class="linkcard">
+            <div class="media" id="m-thumb"><canvas width="600" height="315"></canvas><div class="loading"><div class="spinner"></div><span class="ml">待機中</span></div></div>
+            <div class="linkcard-title sns-txt pending">冬の星空かんさつガイド<small>まちのニュース</small></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="sns-hint" id="snsHint"></p>
+    </div>
+  </section>
+</main>
+
+<section class="summary">
+  <div class="wrap">
+    <span class="tag">この体験でわかったこと</span>
+    <h2 class="big">速さは、こんなに<br>変わってきました。</h2>
+
+    <div class="point"><span class="num">1</span><div>
+      <b>25年で、およそ7,000倍の速さに</b>
+      <p>2001年の3G（384kbps）から、いまの5G（2.7Gbps）まで。1分かかっていた写真が、まばたきより速く届く時代になりました。</p>
+    </div></div>
+
+    <div class="point"><span class="num">2</span><div>
+      <b>速度制限中は、2001年のケータイより遅い</b>
+      <p>128kbpsは、2001年の3G（384kbps）の3分の1の速さ。「ギガがなくなると、ほとんど何も見られない」と感じるのはこのためです。</p>
+    </div></div>
+
+    <div class="point"><span class="num">3</span><div>
+      <b>文字は軽く、写真と動画は重い</b>
+      <p>文章は数KB、写真は数百KB〜数MB、動画はさらに大きなデータです。速度制限中に「文字は出るのに画像が出ない」のは、この重さの違いによるものです。</p>
+    </div></div>
+
+    <div class="tbl"><table>
+      <tr><th>時代</th><th>速さ</th><th>写真1枚（3MB）</th></tr>
+      <tr><td>2001年・3G</td><td>384kbps</td><td>約1分</td></tr>
+      <tr><td>2012年・4G</td><td>75Mbps</td><td>約0.3秒</td></tr>
+      <tr><td>いま・5G</td><td>2.7Gbps</td><td>約0.01秒</td></tr>
+      <tr class="slow"><td>速度制限中</td><td>128kbps</td><td>約3分</td></tr>
+    </table></div>
+
+    <div class="box">
+      <h3>表示している速さについて</h3>
+      <ul>
+        <li>その時代の代表的な「最大の速さ（理論値）」を使っています。</li>
+        <li>実際の速さは、場所・時間帯・混み具合・スマホの機種などで変わり、これより遅くなるのがふつうです。</li>
+        <li>速度制限中の速さは、契約しているプランによって違います（128kbps・300kbps・1Mbpsなど）。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>ギガを節約したいときは</h3>
+      <ul>
+        <li>家や職場では Wi-Fi につなぐ</li>
+        <li>iPhoneは「省データモード」、Androidは「データセーバー」をオンにする</li>
+        <li>動画アプリの画質を下げる</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap">
+    <h2>「うちのスマホ、遅いかも？」</h2>
+    <p>うまく説明できなくても大丈夫です。<br>いつものスマホを見ながら、一緒に整理します。</p>
+    <a class="btn primary" href="https://line.me/R/ti/p/@281jfkpu" target="_blank" rel="noopener">LINEで相談する</a>
+  </div>
+</section>
+
+<footer>
+  この体験は、計算で速さを再現しています。<br>体験中にギガはほとんど使いません。
+  <b>街のスマホ相談士</b>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.prototype.slice.call((r||document).querySelectorAll(s));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ===== 時間の表示 ===== */
+function fmtSec(s){
+  if(s<0) s=0;
+  if(s<0.1) return s.toFixed(3)+'秒';
+  if(s<1) return s.toFixed(2)+'秒';
+  if(s<60) return s.toFixed(1)+'秒';
+  const tenths=Math.round(s*10);
+  const m=Math.floor(tenths/600);
+  const r=(tenths-m*600)/10;
+  return m+'分'+r.toFixed(1)+'秒';
+}
+function fmtRemain(s){
+  if(s<1) return '1秒未満';
+  const c=Math.ceil(s);
+  if(c<60) return '約'+c+'秒';
+  const m=Math.floor(c/60), r=c-m*60;
+  return '約'+m+'分'+(r?r+'秒':'');
+}
+function fmtClock(s){
+  const t=Math.floor(s);const m=Math.floor(t/60);const r=t-m*60;
+  return m+':'+(r<10?'0':'')+r;
+}
+
+/* ===== 乱数（毎回同じ絵になるように） ===== */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ===== 風景写真風グラフィック（夕暮れの山と海） ===== */
+function makeLandscape(W,H){
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d');const R=mulberry32(20261210);
+  const hz=Math.round(H*0.62);
+  const sky=g.createLinearGradient(0,0,0,hz);
+  sky.addColorStop(0,'#1B2A52');sky.addColorStop(0.3,'#3E4683');sky.addColorStop(0.58,'#B5677F');sky.addColorStop(0.82,'#EE9A5C');sky.addColorStop(1,'#FAD08A');
+  g.fillStyle=sky;g.fillRect(0,0,W,hz);
+  for(let i=0;i<170;i+=1){
+    const y=R()*hz*0.38;const a=(1-y/(hz*0.38))*(0.3+R()*0.6);
+    g.fillStyle='rgba(255,255,240,'+a.toFixed(3)+')';
+    g.beginPath();g.arc(R()*W,y,R()*1.8+0.4,0,Math.PI*2);g.fill();
+  }
+  const sx=W*0.8, sy=hz-H*0.05;
+  const glow=g.createRadialGradient(sx,sy,0,sx,sy,W*0.6);
+  glow.addColorStop(0,'rgba(255,226,160,0.95)');glow.addColorStop(0.16,'rgba(255,184,110,0.45)');glow.addColorStop(0.5,'rgba(240,130,110,0.15)');glow.addColorStop(1,'rgba(240,130,110,0)');
+  g.fillStyle=glow;g.fillRect(0,0,W,hz);
+  for(let i=0;i<10;i+=1){
+    const cy=hz*(0.35+R()*0.45),cx=R()*W,cw=W*(0.12+R()*0.28),ch=H*(0.005+R()*0.011);
+    g.fillStyle='rgba(255,'+Math.floor(170+R()*50)+','+Math.floor(150+R()*40)+','+(0.22+R()*0.3).toFixed(2)+')';
+    g.beginPath();g.ellipse(cx,cy,cw,ch,0,0,Math.PI*2);g.fill();
+  }
+  g.fillStyle='#FFF1C9';g.beginPath();g.arc(sx,sy,W*0.042,0,Math.PI*2);g.fill();
+
+  // 山（富士山のようなシルエット）
+  const fx=W*0.3, top=hz-H*0.34, tw=W*0.045, bw=W*0.44;
+  const mt=()=>{g.beginPath();g.moveTo(fx-bw,hz+2);g.quadraticCurveTo(fx-W*0.13,hz-H*0.05,fx-tw,top);g.lineTo(fx-tw*0.4,top-H*0.006);g.lineTo(fx+tw*0.3,top+H*0.004);g.lineTo(fx+tw,top);g.quadraticCurveTo(fx+W*0.13,hz-H*0.05,fx+bw,hz+2);g.closePath();};
+  mt();const mg=g.createLinearGradient(0,top,0,hz);mg.addColorStop(0,'#5E5687');mg.addColorStop(1,'#34345C');g.fillStyle=mg;g.fill();
+  g.save();mt();g.clip();
+  const sg=g.createLinearGradient(0,top,0,top+H*0.13);sg.addColorStop(0,'#FFF6F2');sg.addColorStop(1,'#E5C2CF');
+  g.fillStyle=sg;g.beginPath();g.moveTo(fx+bw,top-40);g.lineTo(fx-bw,top-40);
+  const snowY=top+H*0.085;let x=fx-bw*0.6;let k=0;g.lineTo(x,snowY);
+  while(x<fx+bw*0.6){x+=W*(0.01+R()*0.016);k+=1;const y=snowY+(k%2?H*(0.012+R()*0.04):-H*0.012*R());g.lineTo(x,y);}
+  g.closePath();g.fill();
+  const shade=g.createLinearGradient(fx-bw,0,fx+bw,0);shade.addColorStop(0,'rgba(15,15,45,0.3)');shade.addColorStop(0.5,'rgba(15,15,45,0)');shade.addColorStop(1,'rgba(255,170,120,0.22)');
+  g.fillStyle=shade;g.fillRect(0,0,W,hz+4);
+  g.restore();
+
+  function ridge(base,amp,col,s){
+    g.fillStyle=col;g.beginPath();g.moveTo(0,hz+2);
+    for(let xx=0;xx<=W;xx+=6){const y=base-amp*(0.5+0.5*Math.sin(xx*0.004+s))-amp*0.4*Math.sin(xx*0.013+s*2)-amp*0.15*Math.sin(xx*0.041+s*3);g.lineTo(xx,y);}
+    g.lineTo(W,hz+2);g.closePath();g.fill();
+  }
+  ridge(hz-H*0.012,H*0.04,'#2E2E52',1.3);
+  ridge(hz,H*0.024,'#232443',4.1);
+
+  const sea=g.createLinearGradient(0,hz,0,H);sea.addColorStop(0,'#D98B6A');sea.addColorStop(0.25,'#6E5683');sea.addColorStop(1,'#1A1F3D');
+  g.fillStyle=sea;g.fillRect(0,hz,W,H-hz);
+  for(let y=hz+2;y<H;y+=3){
+    const d=(y-hz)/(H-hz);const n=1+Math.floor(R()*2);
+    for(let j=0;j<n;j+=1){
+      const w=(W*0.03+d*W*0.22)*(0.3+R()*0.9);
+      const xx=sx+(R()-0.5)*(W*0.02+d*W*0.12)-w/2;
+      const a=(0.75-d*0.6)*(0.4+R()*0.6);
+      g.fillStyle='rgba(255,214,150,'+a.toFixed(3)+')';g.fillRect(xx,y,w,1.6);
+    }
+  }
+  for(let i=0;i<600;i+=1){
+    const y=hz+R()*(H-hz);const d=(y-hz)/(H-hz);
+    g.fillStyle='rgba(255,200,190,'+(0.04+R()*0.12).toFixed(3)+')';
+    g.fillRect(R()*W,y,(6+d*60)*R(),1+d);
+  }
+  // 手前の岸と松
+  g.fillStyle='#11132A';g.beginPath();g.moveTo(0,H);g.lineTo(0,H*0.86);
+  g.quadraticCurveTo(W*0.18,H*0.84,W*0.32,H*0.93);g.quadraticCurveTo(W*0.4,H*0.98,W*0.46,H);g.closePath();g.fill();
+  function pine(px,by,h){
+    g.strokeStyle='#11132A';g.lineWidth=h*0.05;g.beginPath();g.moveTo(px,by);g.quadraticCurveTo(px+h*0.15,by-h*0.5,px+h*0.05,by-h*0.95);g.stroke();
+    g.fillStyle='#11132A';
+    [[0.42,0.42],[0.6,0.36],[0.77,0.28],[0.93,0.18]].forEach(L=>{g.beginPath();g.ellipse(px+h*0.1,by-h*L[0],h*L[1],h*0.065,0,0,Math.PI*2);g.fill();});
+  }
+  pine(W*0.07,H*0.87,H*0.24);pine(W*0.2,H*0.875,H*0.16);
+  const vg=g.createRadialGradient(W/2,H*0.55,H*0.3,W/2,H*0.55,W*0.78);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.35)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+  const img=g.getImageData(0,0,W,H);const dd=img.data;
+  for(let i=0;i<dd.length;i+=4){const n=(R()-0.5)*16;dd[i]+=n;dd[i+1]+=n;dd[i+2]+=n;}
+  g.putImageData(img,0,0);
+  return c;
+}
+
+/* ===== 星空のサムネイル ===== */
+function makeNight(W,H){
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d');const R=mulberry32(77);
+  const sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#070B22');sk.addColorStop(0.6,'#1B2756');sk.addColorStop(1,'#3A3F72');
+  g.fillStyle=sk;g.fillRect(0,0,W,H);
+  for(let i=0;i<1400;i+=1){
+    const t=R()*2-1;const spread=(R()+R()+R()-1.5)*H*0.18;
+    g.fillStyle='rgba(220,225,255,'+(0.05+R()*0.25).toFixed(3)+')';
+    g.fillRect(W*0.5+t*W*0.7,H*0.42-t*H*0.45+spread,1.3,1.3);
+  }
+  for(let i=0;i<220;i+=1){g.fillStyle='rgba(255,255,255,'+(0.3+R()*0.7).toFixed(3)+')';g.beginPath();g.arc(R()*W,R()*H*0.8,R()*1.4+0.3,0,Math.PI*2);g.fill();}
+  [[0.2,0.15,120],[0.62,0.1,160],[0.78,0.35,90]].forEach(m=>{
+    const x0=W*m[0],y0=H*m[1],L=m[2];const x1=x0+L*0.85,y1=y0+L*0.5;
+    const lg=g.createLinearGradient(x0,y0,x1,y1);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(1,'rgba(255,255,255,0.95)');
+    g.strokeStyle=lg;g.lineWidth=2.2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+  });
+  g.fillStyle='#0B0E24';g.beginPath();g.moveTo(0,H);g.lineTo(0,H*0.8);
+  for(let x=0;x<=W;x+=10){g.lineTo(x,H*0.8-Math.sin(x*0.008+1)*H*0.06-Math.sin(x*0.02)*H*0.02);}
+  g.lineTo(W,H);g.closePath();g.fill();
+  g.fillStyle='#0B0E24';g.fillRect(W*0.7,H*0.72,46,30);
+  g.beginPath();g.moveTo(W*0.7-6,H*0.72);g.lineTo(W*0.7+23,H*0.72-20);g.lineTo(W*0.7+52,H*0.72);g.closePath();g.fill();
+  g.fillStyle='#FFD27A';g.fillRect(W*0.7+10,H*0.72+9,10,9);
+  return c;
+}
+
+const LAND=makeLandscape(1200,900);
+const NIGHT=makeNight(600,315);
+
+/* ===== タブ切り替え ===== */
+const nav=$('.tabs');
+let snsOpened=false;
+function showTab(name,scroll){
+  $$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  $$('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+  if(scroll){const y=nav.offsetTop;if(window.scrollY>y) window.scrollTo({top:y,behavior:'smooth'});}
+  if(name==='sns' && !snsOpened){snsOpened=true;snsStart();}
+  try{history.replaceState(null,'','#'+name);}catch(e){}
+}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab,true)));
+
+/* ===== 1. 時代別スピードレース ===== */
+const RACE_BYTES=3000000;
+const lanes=[
+  {era:'2001年',name:'3G',sub:'ケータイでネットが広まったころ',bps:384e3,label:'384kbps',color:'#9A6B3F',say:'約1分。ちょっと長い…'},
+  {era:'2012年',name:'4G（LTE）',sub:'スマホが一気に広まったころ',bps:75e6,label:'75Mbps',color:'#4F7FA8',say:'まばたき2〜3回ぶん'},
+  {era:'いま',name:'5G',sub:'いちばん新しい通信',bps:2.7e9,label:'2.7Gbps',color:'#3F6A5A',say:'まばたきより速い！'},
+  {era:'いま',name:'速度制限中',sub:'ギガを使い切ったとき',bps:128e3,label:'128kbps',color:'#D2553A',say:'カップ麺ができるくらい（約3分）'}
+];
+const rankColors=['#E08F3D','#3F6A5A','#9A6B3F','#777777'];
+const laneWrap=$('#lanes');
+lanes.forEach(L=>{
+  L.total=RACE_BYTES*8/L.bps;
+  const d=document.createElement('div');d.className='lane';
+  d.innerHTML='<div class="lane-head"><div class="lane-title"><span class="era" style="background:'+L.color+'">'+L.era+'</span><b>'+L.name+'</b></div><span class="lane-speed">'+L.label+'</span></div>'+
+    '<div class="lane-sub">'+L.sub+'</div>'+
+    '<div class="track"><div class="fill" style="background:'+L.color+'"></div></div>'+
+    '<div class="lane-foot"><span class="pct">0%</span><span class="time">スタート待ち</span></div>'+
+    '<div class="lane-note"></div><span class="rank"></span>';
+  laneWrap.appendChild(d);
+  L.box=d;L.fill=$('.fill',d);L.pct=$('.pct',d);L.time=$('.time',d);L.note=$('.lane-note',d);L.rank=$('.rank',d);
+});
+const raceClock=$('#raceClock'),raceMsg=$('#raceMsg'),raceBtn=$('#raceStart');
+let raceRAF=0,raceT0=0,raceRank=0,raceRunning=false;
+function raceResetUI(){
+  cancelAnimationFrame(raceRAF);raceRunning=false;raceRank=0;
+  lanes.forEach(L=>{L.done=false;L.fill.style.width='0%';L.pct.textContent='0%';L.time.textContent='スタート待ち';L.note.textContent='';L.rank.className='rank';L.box.classList.remove('done');});
+  raceClock.textContent='0.00秒';raceMsg.textContent='';
+  raceBtn.disabled=false;raceBtn.textContent='レース開始';
+}
+function raceTick(now){
+  const el=Math.max(0,(now-raceT0)/1000);
+  const newly=[];
+  lanes.forEach(L=>{
+    if(L.done) return;
+    if(el>=L.total){newly.push(L);return;}
+    const p=el/L.total;
+    L.fill.style.width=(p*100).toFixed(2)+'%';
+    L.pct.textContent=Math.floor(p*100)+'%';
+    L.time.textContent='残り'+fmtRemain(L.total-el);
+  });
+  newly.sort((a,b)=>a.total-b.total).forEach(L=>{
+    L.done=true;raceRank+=1;
+    L.fill.style.width='100%';L.pct.textContent='100%';
+    L.time.textContent='ゴール '+fmtSec(L.total);
+    L.note.textContent=L.say;
+    L.rank.textContent=raceRank+'位';L.rank.style.background=rankColors[raceRank-1];L.rank.classList.add('show');
+    L.box.classList.add('done');
+  });
+  raceClock.textContent=fmtSec(el);
+  if(raceRank===2 && !raceMsg.dataset.mid){raceMsg.dataset.mid='1';raceMsg.textContent='5Gと4Gは、もうゴール！ 残りはまだまだかかります…';}
+  if(raceRank<lanes.length){raceRAF=requestAnimationFrame(raceTick);}
+  else{
+    raceRunning=false;raceBtn.disabled=false;raceBtn.textContent='もう一度';
+    raceMsg.textContent='全員ゴール！ 5Gと速度制限中では、約2万倍の差がありました。';
+  }
+}
+raceBtn.addEventListener('click',()=>{
+  if(raceRunning) return;
+  raceResetUI();raceMsg.dataset.mid='';
+  raceRunning=true;raceBtn.disabled=true;raceBtn.textContent='レース中…';
+  raceT0=performance.now();raceRAF=requestAnimationFrame(raceTick);
+});
+$('#raceReset').addEventListener('click',()=>{raceResetUI();raceMsg.dataset.mid='';});
+
+/* ===== 2. 写真じわじわ体験 ===== */
+const PHOTO_BYTES=3000000;
+const speeds=[
+  {label:'128kbps',sub:'速度制限中',bps:128e3},
+  {label:'384kbps',sub:'2001年の3G',bps:384e3},
+  {label:'1Mbps',sub:'ゆるめの制限',bps:1e6},
+  {label:'4G',sub:'75Mbps',bps:75e6},
+  {label:'5G',sub:'2.7Gbps',bps:2.7e9}
+];
+const pc=$('#photoCanvas'),pg=pc.getContext('2d');const PW=pc.width,PH=pc.height;
+const pStatus=$('#photoStatus'),pBar=$('#photoBar'),giveBtn=$('#giveup');
+let pRAF=0,pT0=0,pSpeed=null,pRunning=false;
+function drawPhoto(p,idleText){
+  pg.fillStyle='#FFF8DC';pg.fillRect(0,0,PW,PH);
+  pg.strokeStyle='rgba(224,143,61,0.18)';pg.lineWidth=2;
+  for(let x=-PH;x<PW;x+=40){pg.beginPath();pg.moveTo(x,PH);pg.lineTo(x+PH,0);pg.stroke();}
+  const rows=Math.floor(PH*p/6)*6;
+  if(rows>0) pg.drawImage(LAND,0,0,PW,rows,0,0,PW,rows);
+  if(p>0 && p<1){pg.fillStyle='rgba(255,255,255,0.75)';pg.fillRect(0,rows,PW,4);}
+  const msg=idleText||(p<1?'読み込み中… '+Math.floor(p*100)+'%':'');
+  if(msg && rows<PH-120){
+    pg.fillStyle='#3F6A5A';pg.font='800 48px "M PLUS Rounded 1c", sans-serif';pg.textAlign='center';pg.textBaseline='middle';
+    pg.fillText(msg,PW/2,rows+(PH-rows)/2);
+  }
+}
+drawPhoto(0,'速さを選んでね');
+const grid=$('#speedGrid');
+speeds.forEach(s=>{
+  const b=document.createElement('button');b.className='speed-btn';
+  b.innerHTML=s.label+'<small>'+s.sub+'</small>';
+  b.addEventListener('click',()=>{$$('.speed-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');photoStart(s);});
+  grid.appendChild(b);s.btn=b;
+});
+function photoStart(s){
+  cancelAnimationFrame(pRAF);pSpeed=s;pRunning=true;pT0=performance.now();
+  giveBtn.style.display='block';pRAF=requestAnimationFrame(photoTick);
+}
+function photoTick(now){
+  const total=PHOTO_BYTES*8/pSpeed.bps;
+  const el=Math.max(0,(now-pT0)/1000);
+  const p=Math.min(1,el/total);
+  drawPhoto(p);pBar.style.width=(p*100).toFixed(2)+'%';
+  if(p<1){
+    pStatus.innerHTML='いまの速さ（'+pSpeed.label+'）だと、あと'+fmtRemain(total-el)+'かかります<small>'+fmtSec(el)+'経過・'+Math.floor(p*100)+'%</small>';
+    pRAF=requestAnimationFrame(photoTick);
+  }else{
+    pRunning=false;giveBtn.style.display='none';
+    const extra=pSpeed.bps>=2e9?'（まばたきより速い！）':(pSpeed.bps>=5e7?'（ほぼ一瞬！）':'');
+    pStatus.innerHTML='読み込み完了！ かかった時間：'+fmtSec(total)+extra+'<small>ほかの速さもためしてみよう</small>';
+  }
+}
+giveBtn.addEventListener('click',()=>{
+  if(!pRunning) return;
+  cancelAnimationFrame(pRAF);pRunning=false;giveBtn.style.display='none';
+  const total=PHOTO_BYTES*8/pSpeed.bps;
+  const el=Math.max(0,(performance.now()-pT0)/1000);const p=Math.min(1,el/total);
+  pStatus.innerHTML='ギブアップ！ '+fmtSec(el)+'待って、まだ'+Math.floor(p*100)+'%でした<small>5Gなら、この写真は約0.01秒で読み込めます</small>';
+});
+
+/* ===== 3. SNSイライラ体験 ===== */
+const VIDEO_DUR=15, VIDEO_BYTES_PER_SEC=62500; // 500kbpsの低画質動画
+const items=[
+  {key:'text',bytes:4000,label:'文字'},
+  {key:'avatar',bytes:18000,label:'アイコン'},
+  {key:'img1',bytes:250000,label:'写真'},
+  {key:'video',bytes:VIDEO_DUR*VIDEO_BYTES_PER_SEC,label:'動画'},
+  {key:'thumb',bytes:90000,label:'ニュース画像'}
+];
+let acc=0;items.forEach(it=>{it.start=acc;acc+=it.bytes;});
+const TOTAL_BYTES=acc;
+const avatars=$$('.avatar');
+const media={img1:$('#m-img1'),thumb:$('#m-thumb')};
+const vc=$('#videoCanvas'),vg=vc.getContext('2d');
+const snsClock=$('#snsClock'),snsChips=$('#snsChips'),snsHint=$('#snsHint'),snsTag=$('#snsTag'),vstat=$('#vstat');
+const S={mode:'limit',bps:128e3,t0:0,last:0,playhead:0,playing:false,started:false,stalls:0,allDoneAt:0,looping:false};
+
+function drawAvatar(cv,i,loaded){
+  const g=cv.getContext('2d');g.clearRect(0,0,80,80);
+  g.beginPath();g.arc(40,40,40,0,Math.PI*2);
+  if(!loaded){g.fillStyle='#EFE6C8';g.fill();return;}
+  const cols=[['#F2A35E','#C96E7A'],['#5BA8C8','#3E7A72'],['#3A3F72','#B08A4A']];
+  const gr=g.createLinearGradient(0,0,80,80);gr.addColorStop(0,cols[i][0]);gr.addColorStop(1,cols[i][1]);
+  g.fillStyle=gr;g.fill();
+  g.fillStyle='#FFFFFF';g.font='bold 34px "M PLUS Rounded 1c", sans-serif';g.textAlign='center';g.textBaseline='middle';
+  g.fillText(['は','動','ニ'][i],40,43);
+}
+function drawMediaImage(k){
+  const cv=$('canvas',media[k]);const g=cv.getContext('2d');
+  if(k==='img1') g.drawImage(LAND,0,0,cv.width,cv.height);
+  else g.drawImage(NIGHT,0,0,cv.width,cv.height);
+}
+drawMediaImage('img1');drawMediaImage('thumb');
+
+function drawVideo(t,buf,now){
+  const W=vc.width,H=vc.height,g=vg;
+  if(!S.started){
+    g.fillStyle='#1C1C1C';g.fillRect(0,0,W,H);
+  }else{
+    const sky=g.createLinearGradient(0,0,0,H*0.55);sky.addColorStop(0,'#7FB9DF');sky.addColorStop(1,'#DCEFF6');
+    g.fillStyle=sky;g.fillRect(0,0,W,H*0.56);
+    g.fillStyle='rgba(255,247,210,0.95)';g.beginPath();g.arc(W*0.78,H*0.18,26,0,Math.PI*2);g.fill();
+    for(let i=0;i<3;i+=1){
+      const cx=((t*18+i*260)%(W+200))-100,cy=H*(0.12+i*0.1);
+      g.fillStyle='rgba(255,255,255,0.9)';
+      g.beginPath();g.ellipse(cx,cy,48,14,0,0,Math.PI*2);g.ellipse(cx+26,cy-8,30,14,0,0,Math.PI*2);g.fill();
+    }
+    const sea=g.createLinearGradient(0,H*0.55,0,H);sea.addColorStop(0,'#3F8FB5');sea.addColorStop(1,'#1F5F80');
+    g.fillStyle=sea;g.fillRect(0,H*0.55,W,H*0.45);
+    const bx=W*0.08+(t/VIDEO_DUR)*W*0.75,by=H*0.6+Math.sin(t*2)*3;
+    g.fillStyle='#FFFFFF';g.beginPath();g.moveTo(bx,by);g.lineTo(bx+16,by-34);g.lineTo(bx+16,by);g.closePath();g.fill();
+    g.fillStyle='#B04A32';g.fillRect(bx-10,by,40,7);
+    const wc=['rgba(255,255,255,0.18)','rgba(90,170,200,0.55)','rgba(40,120,160,0.7)'];
+    for(let k=0;k<3;k+=1){
+      const y0=H*(0.66+k*0.09);
+      g.fillStyle=wc[k];g.beginPath();g.moveTo(0,H);
+      for(let x=0;x<=W;x+=8){g.lineTo(x,y0+Math.sin(x*0.03+t*(1.6+k*0.5)+k)*(4+k*2));}
+      g.lineTo(W,H);g.closePath();g.fill();
+    }
+    const shore=H*0.9+Math.sin(t*1.3)*4;
+    g.fillStyle='#E8D3A6';g.beginPath();g.moveTo(0,H);g.lineTo(0,shore);
+    for(let x=0;x<=W;x+=8){g.lineTo(x,shore+Math.sin(x*0.02+t)*3);}
+    g.lineTo(W,H);g.closePath();g.fill();
+    g.fillStyle='rgba(255,255,255,0.8)';g.fillRect(0,shore-2,W,3);
+  }
+  // 再生バー
+  g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(0,H-26,W,26);
+  g.fillStyle='rgba(255,255,255,0.3)';g.fillRect(12,H-10,W-24,4);
+  g.fillStyle='rgba(255,255,255,0.65)';g.fillRect(12,H-10,(W-24)*Math.min(1,buf/VIDEO_DUR),4);
+  g.fillStyle='#F2C14E';g.fillRect(12,H-10,(W-24)*Math.min(1,t/VIDEO_DUR),4);
+  g.fillStyle='#FFFFFF';g.font='bold 13px "M PLUS Rounded 1c", sans-serif';g.textAlign='left';g.textBaseline='alphabetic';
+  g.fillText(fmtClock(t)+' / '+fmtClock(VIDEO_DUR),12,H-14);
+  if(!S.playing){
+    g.fillStyle='rgba(0,0,0,0.45)';g.fillRect(0,0,W,H-26);
+    const a=(now/1000)*6;
+    g.strokeStyle='rgba(255,255,255,0.3)';g.lineWidth=5;g.beginPath();g.arc(W/2,H/2-22,22,0,Math.PI*2);g.stroke();
+    g.strokeStyle='#FFFFFF';g.beginPath();g.arc(W/2,H/2-22,22,a,a+Math.PI*0.6);g.stroke();
+    g.fillStyle='#FFFFFF';g.font='bold 16px "M PLUS Rounded 1c", sans-serif';g.textAlign='center';
+    g.fillText(S.started?'読み込み中…（止まっています）':'読み込み中…',W/2,H/2+26);
+  }
+}
+
+function snsResetDom(){
+  $$('.sns-txt').forEach(e=>e.classList.add('pending'));
+  avatars.forEach((cv,i)=>drawAvatar(cv,i,false));
+  Object.keys(media).forEach(k=>{media[k].classList.remove('loaded');$('.ml',media[k]).textContent='待機中';});
+  items.forEach(it=>{it.done=false;it.prog=0;it.doneAt=0;});
+}
+function onItemDone(it){
+  if(it.key==='text') $$('.sns-txt').forEach(e=>e.classList.remove('pending'));
+  if(it.key==='avatar') avatars.forEach((cv,i)=>drawAvatar(cv,i,true));
+  if(media[it.key]) media[it.key].classList.add('loaded');
+}
+function snsStart(){
+  S.bps=S.mode==='limit'?128e3:2.7e9;
+  S.t0=performance.now();S.last=S.t0;S.playhead=0;S.playing=false;S.started=false;S.stalls=0;S.allDoneAt=0;
+  snsResetDom();
+  const lim=S.mode==='limit';
+  snsTag.textContent=lim?'速度制限中':'5G';snsTag.style.background=lim?'#D2553A':'#3F6A5A';
+  snsHint.textContent=lim?'文字はすぐ出るのに、写真や動画の枠はグルグルのまま…。これが速度制限中の「あるある」です。動画は少し再生しては止まります。':'開いた瞬間に、文字も写真も動画もぜんぶ表示。動画も止まらずに再生できます。';
+  if(!S.looping){S.looping=true;requestAnimationFrame(snsTick);}
+}
+function snsTick(now){
+  const el=Math.max(0,(now-S.t0)/1000);
+  const B=el*S.bps/8;
+  items.forEach(it=>{
+    it.prog=clamp((B-it.start)/it.bytes,0,1);
+    if(it.prog>=1 && !it.done){it.done=true;it.doneAt=(it.start+it.bytes)*8/S.bps;onItemDone(it);}
+    if(!it.done && media[it.key]) $('.ml',media[it.key]).textContent=it.prog>0?'読み込み中 '+Math.floor(it.prog*100)+'%':'順番待ち…';
+  });
+  // 動画の再生（たまった分だけ再生できる）
+  const vid=items[3];
+  const buf=clamp(B-vid.start,0,vid.bytes)/VIDEO_BYTES_PER_SEC;
+  const dt=Math.min(0.1,Math.max(0,(now-S.last)/1000));S.last=now;
+  if(S.playing){
+    S.playhead+=dt;
+    if(S.playhead>=VIDEO_DUR && buf>=VIDEO_DUR){S.playhead=S.playhead-VIDEO_DUR;}
+    else if(S.playhead>=buf){S.playhead=buf;S.playing=false;S.stalls+=1;}
+  }else{
+    const need=Math.min(VIDEO_DUR,S.playhead+2);
+    if(buf>=need){S.playing=true;S.started=true;}
+  }
+  drawVideo(S.playhead,buf,now);
+  vstat.textContent='再生 '+fmtClock(S.playhead)+' / '+fmtClock(VIDEO_DUR)+'　止まった回数 '+S.stalls+'回';
+
+  const allDone=B>=TOTAL_BYTES;
+  if(allDone && !S.allDoneAt) S.allDoneAt=TOTAL_BYTES*8/S.bps;
+  snsClock.textContent=allDone?'すべて表示完了（'+fmtSec(S.allDoneAt)+'）':'開いてから '+fmtSec(el);
+  snsChips.innerHTML=items.map(it=>{
+    if(it.done) return '<span class="chip ok">'+it.label+' ✓ '+fmtSec(it.doneAt)+'</span>';
+    if(it.prog>0) return '<span class="chip load">'+it.label+' '+Math.floor(it.prog*100)+'%</span>';
+    return '<span class="chip">'+it.label+' 待ち</span>';
+  }).join('');
+  requestAnimationFrame(snsTick);
+}
+$$('#snsSeg button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#snsSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  S.mode=b.dataset.mode;snsOpened=true;snsStart();
+}));
+$('#snsReload').addEventListener('click',()=>{snsOpened=true;snsStart();});
+snsResetDom();drawVideo(0,0,0);
+
+/* ===== URLの #race / #photo / #sns で最初のタブを指定 ===== */
+const h=(location.hash||'').replace('#','');
+if(h==='photo'||h==='sns'||h==='race') showTab(h,false);
+})();
+</script>
+</body>
+</html>

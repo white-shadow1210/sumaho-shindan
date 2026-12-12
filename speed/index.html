@@ -7,6 +7,19 @@
 <meta name="claude:search" content="スマホの通信速度の進化を疑似体験できる体験型ページ。3G・4G・5G・速度制限中の速さで写真の読み込みレース、写真が上から少しずつ表示される体験、SNSタイムラインの読み込み比較ができる。イエローと深緑の明るいデザインで、スマホ講座やイベント向けの通信スピード体験サイト。">
 <meta name="description" content="2001年の3Gから今の5G、そして速度制限中まで。同じ写真1枚の読み込みで、スマホの通信速度の進化を体験できるサイトです。">
 <meta name="theme-color" content="#3F6A5A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="街のスマホ相談士">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://white-shadow1210.github.io/sumaho-shindan/speed/">
+<meta property="og:title" content="スマホの速さ タイムトラベル｜街のスマホ相談士">
+<meta property="og:description" content="2001年の3Gから今の5G、そして速度制限中まで。同じ写真1枚の読み込みで、スマホの通信速度の進化を体験できるサイトです。">
+<meta property="og:image" content="https://white-shadow1210.github.io/sumaho-shindan/speed/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="スマホの速さ タイムトラベル｜街のスマホ相談士">
+<meta name="twitter:description" content="2001年の3Gから今の5G、そして速度制限中まで。同じ写真1枚の読み込みで、スマホの通信速度の進化を体験できるサイトです。">
+<meta name="twitter:image" content="https://white-shadow1210.github.io/sumaho-shindan/speed/img/ogp.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
@@ -205,6 +218,7 @@ footer b{display:block;font-size:16px;font-weight:800;color:#3F6A5A;margin-top:8
     <button class="tab active" data-tab="race">レース<small>時代くらべ</small></button>
     <button class="tab" data-tab="photo">写真<small>じわじわ表示</small></button>
     <button class="tab" data-tab="sns">SNS<small>イライラ体験</small></button>
+    <button class="tab" data-tab="why">なぜ？<small>遅くなる理由</small></button>
   </div>
 </nav>
 
@@ -280,6 +294,39 @@ footer b{display:block;font-size:16px;font-weight:800;color:#3F6A5A;margin-top:8
       </div>
 
       <p class="sns-hint" id="snsHint"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-why">
+    <div class="card">
+      <div class="ptitle"><span class="num">4</span><h2>なぜ遅くなるの？</h2></div>
+      <p class="desc">「さっきまで速かったのに、急に遅くなった」ということがあるのはなぜ？ おもな理由は、この3つです。</p>
+
+      <div class="box">
+        <h3>① まわりが混んでいる</h3>
+        <ul>
+          <li>お昼どき・夕方・イベント会場など、同じ場所でたくさんの人がいっせいにスマホを使うと、電波の「道」が混み合って遅くなります。</li>
+          <li>同じ場所・同じ契約でも、時間帯によって速さが変わるのはこのためです。</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>② 電波が届きにくい場所にいる</h3>
+        <ul>
+          <li>基地局（アンテナ）から遠い、山や建物のかげ、地下やエレベーターの中などは、電波が弱くなり、速さも不安定になります。</li>
+          <li>同じ家の中でも、部屋によって速さが変わることがあります。</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>③「ギガ」を使い切って、速度制限がかかっている</h3>
+        <ul>
+          <li>契約した量のデータ（ギガ）を使い切ると、このページの体験のように128kbps〜1Mbpsくらいまで、わざと速さが落とされます。</li>
+          <li>これは電波が悪いのではなく、契約上の「ルール」によるものです。月が変わる・データを追加購入する・プランを見直すと直ります。</li>
+        </ul>
+      </div>
+
+      <p class="small-note">「自分のスマホがどれにあてはまるか分からない」というときほど、相談のしがいがあります。一緒に確認しましょう。</p>
     </div>
   </section>
 </main>
@@ -794,7 +841,7 @@ snsResetDom();drawVideo(0,0,0);
 
 /* ===== URLの #race / #photo / #sns で最初のタブを指定 ===== */
 const h=(location.hash||'').replace('#','');
-if(h==='photo'||h==='sns'||h==='race') showTab(h,false);
+if(h==='photo'||h==='sns'||h==='race'||h==='why') showTab(h,false);
 })();
 </script>
 </body>

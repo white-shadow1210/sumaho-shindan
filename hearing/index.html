@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>スマホ相談・事前確認フォーム</title>
+<meta name="description" content="街のスマホ相談士への事前確認フォーム。今の状況とご希望を、わかる範囲で教えてください。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* Layout: 相談会LPと同じ世界（黄色・深緑・黒枠の白パネル）。入力が主役なので、黄色は上部の帯だけにして下は読みやすいクリーム地。
+   ブランドの見た目を固定するため、ライト/ダーク共通の配色。 */
+:root{
+  color-scheme:light;
+  --yellow:#F4D21A; --green:#2F6B55; --green-deep:#22513F; --green-pale:#E4EFE8;
+  --orange:#F08A24; --ink:#1E1E1E; --paper:#FFFDF6; --cream:#FBF6E4; --muted:#5A574E; --line:#D9D3BD;
+  --red:#B3261E; --line-green:#06C755;
+  --f-pop:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --bd:3px solid var(--ink); --sh:5px 5px 0 var(--ink);
+}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font:500 17px/1.75 var(--f-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--green)}
+h1,h2,h3{font-family:var(--f-pop);line-height:1.35;margin:0;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--orange);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+.top{background:var(--green);color:#fff;border-bottom:3px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px;font:900 1rem var(--f-pop)}
+.top img{width:30px;height:30px;border-radius:50%;background:#fff;padding:2px}
+.band{background:var(--yellow);border-bottom:3px solid var(--ink);padding-block:22px 26px}
+.band .wrap{display:grid;gap:8px}
+.band .tag{justify-self:start;background:var(--ink);color:var(--yellow);font:800 .85rem var(--f-pop);padding:.1em .7em;border-radius:6px}
+.band h1{font-size:clamp(1.5rem,6vw,2.1rem);color:var(--green-deep)}
+.preview-flag{background:var(--orange);color:#fff;font:800 .9rem var(--f-pop);text-align:center;padding:.4em 1em;border-bottom:3px solid var(--ink)}
+
+/* progress */
+.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0 6px}
+.progress span{height:8px;border-radius:99px;background:var(--line)}
+.progress span.on{background:var(--green)}
+.progress-label{font:800 .9rem var(--f-pop);color:var(--green)}
+
+main{padding-block:8px 48px}
+.panel{background:var(--paper);border:var(--bd);border-radius:20px;box-shadow:var(--sh);padding:clamp(18px,4vw,28px);margin-top:14px}
+.panel h2{font-size:1.35rem;color:var(--green);margin-bottom:6px}
+.lead{display:grid;gap:12px}
+.note{background:var(--green-pale);border-radius:14px;padding:14px 16px;font-size:.95rem}
+.note b{color:var(--green-deep)}
+
+/* fields */
+.field{border:0;padding:0;margin:0 0 26px;min-width:0;display:grid;gap:10px}
+.field:last-child{margin-bottom:0}
+.q{font:900 1.05rem var(--f-pop);color:var(--ink);padding:0}
+.req,.opt{display:inline-block;font:700 .72rem var(--f-body);border-radius:4px;padding:.05em .45em;margin-left:.5em;vertical-align:.15em}
+.req{background:var(--ink);color:#fff}
+.opt{background:#E6E1CF;color:var(--muted)}
+.help{font-size:.88rem;color:var(--muted);margin-top:-4px}
+.inp{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:12px;padding:.5em .8em;font:500 1.05rem var(--f-body);background:#fff;color:var(--ink)}
+textarea.inp{min-height:110px;resize:vertical}
+select.inp{appearance:auto}
+.inp:disabled{background:#EEEAD9;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opts.cols{grid-template-columns:1fr 1fr}
+.opt-box{display:flex;align-items:center;gap:10px;min-height:52px;padding:.45em .8em;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font-weight:700;line-height:1.4}
+.opt-box input{width:22px;height:22px;flex:none;accent-color:var(--green);margin:0}
+.opt-box:has(input:checked){background:var(--yellow)}
+@media (max-width:420px){.opts.cols{grid-template-columns:1fr}}
+.row2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.unit{display:flex;align-items:center;gap:8px;min-width:0}
+.unit .inp{min-width:0}
+.unit span{font-weight:700;white-space:nowrap}
+.unknown{display:flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap;cursor:pointer}
+.unknown input{width:20px;height:20px;accent-color:var(--green)}
+.err{color:var(--red);font-weight:700;font-size:.92rem}
+.sub{border-top:2px dashed var(--line);padding-top:22px;margin-top:6px}
+.sub-title{font:900 1.15rem var(--f-pop);color:var(--green);margin-bottom:4px}
+
+/* people */
+.person{border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:#fff}
+.person-head{display:flex;justify-content:space-between;align-items:center;font:800 .95rem var(--f-pop);color:var(--green)}
+.person-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.person-grid .full{grid-column:1/-1}
+.person label{font-size:.85rem;font-weight:700;display:grid;gap:4px}
+@media (max-width:420px){.person-grid{grid-template-columns:1fr}}
+.link-btn{background:none;border:0;color:var(--red);font:700 .9rem var(--f-body);text-decoration:underline;cursor:pointer;padding:.4em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:54px;padding:.5em 1.4em;border:var(--bd);border-radius:999px;font:800 1.02rem var(--f-pop);cursor:pointer;box-shadow:3px 3px 0 var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;text-align:center}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-green{background:var(--green);color:#fff}
+.btn-orange{background:var(--orange);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-small{min-height:44px;font-size:.92rem;padding:.3em 1em;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.nav{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.nav .btn-green,.nav .btn-orange{flex:1 1 220px}
+
+/* confirm */
+.sum{display:grid;gap:14px}
+.sum section{border-bottom:2px dashed var(--line);padding-bottom:12px}
+.sum h3{font-size:1rem;color:var(--green);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sum h3 button{font:700 .85rem var(--f-body);background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink);padding:.3em}
+.sum dl{margin:0;display:grid;grid-template-columns:9em 1fr;gap:4px 12px;font-size:.95rem}
+.sum dt{color:var(--muted);font-weight:700}
+.sum dd{margin:0;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+@media (max-width:460px){.sum dl{grid-template-columns:1fr}.sum dd{margin-bottom:6px}}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:700;cursor:pointer;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+.agree input{width:24px;height:24px;flex:none;accent-color:var(--green);margin-top:2px}
+.privacy{font-size:.9rem;color:var(--muted)}
+
+/* result */
+.result{text-align:center;display:grid;gap:14px;justify-items:center}
+.result .mark{width:84px;height:84px;border-radius:50%;border:var(--bd);display:grid;place-items:center;font:900 2.4rem var(--f-pop);color:#fff}
+.result .mark.ok{background:var(--green)}
+.result .mark.wait{background:var(--orange)}
+.result .mark.ng{background:var(--red)}
+.result h2{font-size:1.6rem}
+.rid{font:900 1.3rem var(--f-pop);background:var(--yellow);border:2px solid var(--ink);border-radius:10px;padding:.1em .8em;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.copybox{width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;white-space:pre-wrap;user-select:all}
+.result .nav{justify-content:center;width:100%}
+details.data{width:100%;text-align:left;font-size:.85rem}
+details.data pre{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;max-height:280px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+footer{padding-block:24px 36px;text-align:center;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap"><img src="img/ring.png" alt="" width="30" height="30">街のスマホ相談士</div></header>
+<div class="preview-flag" id="previewFlag" hidden>プレビュー表示：送信先が未設定のため、まだ送信されません</div>
+<div class="band"><div class="wrap">
+  <span class="tag">ご相談いただいた方へ</span>
+  <h1>スマホ相談・事前確認フォーム</h1>
+</div></div>
+
+<main class="wrap">
+  <div class="progress" id="progress" hidden aria-hidden="true"><span></span><span></span><span></span></div>
+  <p class="progress-label" id="progressLabel" hidden></p>
+
+  <!-- 0. 案内 -->
+  <section class="panel" id="s0">
+    <div class="lead">
+      <h2>スマホの「どうしよう？」を、一緒に整理しましょう。</h2>
+      <p>ご相談ありがとうございます。<br>今の状況とご希望を、わかる範囲で教えてください。<br>「わからない」のままでも大丈夫です。</p>
+      <p>DMなどでお伝えいただいたことは、詳しく書き直さなくて大丈夫です。</p>
+      <div class="note">
+        <p><b>回答しただけで、有料のお申し込みになることはありません。</b></p>
+        <p>個別の比較提案・手続きの支援・設定作業などが必要な場合は、内容と料金をご案内し、ご了承いただいてから進めます。</p>
+      </div>
+      <p class="help">入力は3分ほどです。パスワード・認証コード・カード番号は入力しないでください。</p>
+    </div>
+    <div class="nav"><button class="btn btn-green" type="button" data-go="1">はじめる</button></div>
+  </section>
+
+  <!-- 1. 連絡先・相談対象 -->
+  <section class="panel" id="s1" hidden>
+    <h2>あなたのこと</h2>
+    <p class="help" style="margin:0 0 18px">ご連絡に使う方法を教えてください。</p>
+
+    <div class="field">
+      <label class="q" for="name">お名前・呼び名<span class="req">必須</span></label>
+      <p class="help">本名でなくても大丈夫です。</p>
+      <input class="inp" id="name" maxlength="40" autocomplete="nickname" placeholder="例：はなこ">
+      <p class="err" id="e-name" hidden>お名前か呼び名を入力してください。</p>
+    </div>
+
+    <fieldset class="field">
+      <legend class="q">ご連絡の方法<span class="req">必須</span></legend>
+      <div class="opts">
+        <label class="opt-box"><input type="radio" name="contact_method" value="instagram" checked>InstagramのDM</label>
+        <label class="opt-box"><input type="radio" name="contact_method" value="line">LINE</label>
+        <label class="opt-box"><input type="radio" name="contact_method" value="email">メール</label>
+      </div>
+      <div id="handleWrap">
+        <label class="q" for="handle" id="handleLabel" style="font-size:.95rem">Instagramのユーザーネーム</label>
+        <input class="inp" id="handle" maxlength="100" autocomplete="off" placeholder="例：@hanako_123" style="margin-top:6px">
+        <p class="help" id="handleHelp" style="margin-top:6px"></p>
+      </div>
+      <p class="err" id="e-handle" hidden></p>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="q">どなたのスマホのご相談ですか？<span class="req">必須</span></legend>
+      <div class="opts">
+        <label class="opt-box"><input type="radio" name="target" value="self" checked>自分</label>
+        <label class="opt-box"><input type="radio" name="target" value="family">家族</label>
+        <label class="opt-box"><input type="radio" name="target" value="multiple">複数人（自分と家族など）</label>
+      </div>
+      <div id="peopleWrap" hidden>
+        <p class="help" style="margin:6px 0 10px">対象の方を、呼び名と続柄で教えてください。電話番号は不要です。</p>
+        <div class="opts" id="people"></div>
+        <button class="btn btn-small" type="button" id="addPerson" style="margin-top:10px">＋ 対象の方を追加</button>
+        <p class="err" id="e-people" hidden>対象の方の呼び名を入力してください。</p>
+      </div>
+    </fieldset>
+
+    <div class="nav">
+      <button class="btn" type="button" data-go="0">もどる</button>
+      <button class="btn btn-green" type="button" data-next="2">次へ</button>
+    </div>
+  </section>
+
+  <!-- 2. 相談内容 -->
+  <section class="panel" id="s2" hidden>
+    <h2>ご相談の内容</h2>
+    <p class="help" style="margin:0 0 18px">あてはまるものを、いくつでも選んでください。</p>
+
+    <fieldset class="field">
+      <legend class="q">相談したいこと<span class="req">1つ以上</span></legend>
+      <div class="opts" id="types"></div>
+      <p class="err" id="e-types" hidden>1つ以上選んでください。</p>
+    </fieldset>
+
+    <div class="field">
+      <label class="q" for="situation">今の状況・困っていること<span class="opt">任意</span></label>
+      <p class="help">うまくまとまっていなくて大丈夫です。</p>
+      <textarea class="inp" id="situation" maxlength="1000" placeholder="例：分割の支払いがもうすぐ終わるので、返却するか使い続けるか迷っています。"></textarea>
+    </div>
+
+    <div class="sub" id="detail" hidden>
+      <p class="sub-title">わかる範囲で教えてください</p>
+      <p class="help" style="margin:0 0 18px">わからない項目は、空けたままで大丈夫です。</p>
+
+      <div class="field">
+        <label class="q" for="carrier">今の通信会社</label>
+        <select class="inp" id="carrier">
+          <option value="">選んでください</option>
+          <option>ドコモ</option><option>ahamo</option><option>au</option><option>povo</option><option>UQ mobile</option>
+          <option>ソフトバンク</option><option>LINEMO</option><option>ワイモバイル</option><option>楽天モバイル</option>
+          <option>その他</option><option value="unknown">わからない</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="q" for="device">今の機種</label>
+        <input class="inp" id="device" maxlength="60" placeholder="例：iPhone 14、Galaxy A54">
+      </div>
+      <div class="field">
+        <label class="q" for="cost">月々の支払い（だいたい）</label>
+        <div class="row2">
+          <div class="unit"><input class="inp" id="cost" type="number" inputmode="numeric" min="0" max="100000" step="100" placeholder="例：8000"><span>円</span></div>
+          <label class="unknown"><input type="checkbox" id="costUnknown">わからない</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="q" for="data">月のデータ使用量（だいたい）</label>
+        <div class="row2">
+          <div class="unit"><input class="inp" id="data" type="number" inputmode="decimal" min="0" max="1000" step="0.5" placeholder="例：5"><span>GB</span></div>
+          <label class="unknown"><input type="checkbox" id="dataUnknown">わからない</label>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend class="q">端末の状態<span class="opt">いくつでも</span></legend>
+        <div class="opts cols" id="condition"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="q">返却プログラム（2年後に返すと残りの支払いが不要になる仕組み）</legend>
+        <div class="opts" data-radio="return_program"></div>
+      </fieldset>
+      <div class="field">
+        <label class="q" for="returnDeadline">返却の案内や期限<span class="opt">任意</span></label>
+        <input class="inp" id="returnDeadline" maxlength="200" placeholder="例：12月中に返却の案内が届いている">
+      </div>
+      <fieldset class="field">
+        <legend class="q">今の気持ちに近いもの</legend>
+        <div class="opts" data-radio="preference"></div>
+      </fieldset>
+      <div class="field">
+        <label class="q" for="wish">気になる機種・予算・時期<span class="opt">任意</span></label>
+        <input class="inp" id="wish" maxlength="200" placeholder="例：iPhoneの小さめ、5万円くらい、年内">
+      </div>
+      <fieldset class="field">
+        <legend class="q">通信会社の乗り換え</legend>
+        <div class="opts" data-radio="carrier_switch"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="q">端末代の支払い</legend>
+        <div class="opts" data-radio="payment"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="q">次の機種も、将来返却する形でよいですか？</legend>
+        <div class="opts" data-radio="future_return"></div>
+      </fieldset>
+    </div>
+
+    <div class="nav">
+      <button class="btn" type="button" data-go="1">もどる</button>
+      <button class="btn btn-green" type="button" data-next="3">入力内容を確認する</button>
+    </div>
+  </section>
+
+  <!-- 3. 確認 -->
+  <section class="panel" id="s3" hidden>
+    <h2>入力内容の確認</h2>
+    <p class="help" style="margin:0 0 18px">この内容で送ります。直したいところは「直す」から戻れます。</p>
+    <div class="sum" id="sum"></div>
+    <div class="field" style="margin-top:20px">
+      <p class="privacy">ご回答は、相談への対応・ご連絡・必要な提案の作成のために使います。それ以外の目的には使いません。</p>
+      <label class="agree"><input type="checkbox" id="agree">上の利用目的を確認しました</label>
+      <p class="help">このチェックは、有料サービスへの申し込みではありません。</p>
+      <p class="err" id="e-agree" hidden>確認のチェックを入れてください。</p>
+    </div>
+    <div class="hp" aria-hidden="true"><label>空欄のまま<input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nav">
+      <button class="btn" type="button" data-go="2">もどる</button>
+      <button class="btn btn-orange" type="button" id="send">この内容で送る</button>
+    </div>
+    <p class="err" id="e-send" hidden style="margin-top:12px"></p>
+  </section>
+
+  <!-- 4. 結果 -->
+  <section class="panel" id="s4" hidden>
+    <div class="result" id="result"></div>
+  </section>
+</main>
+<footer>街のスマホ相談士</footer>
+
+<script>
+/* ===== 設定（ここだけ書き換えます） ===== */
+const CONFIG = {
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbx7K_GFENQ8xzR6r7TP6t-Zj66gm07-3NXFpjrpzJyiaitfT5C2niIQJLksuGWpiHUP/exec", // 受付GASのURL（.../exec）。null の間はプレビュー表示で送信しません
+  INSTAGRAM_USER: "s._.ryunosuke",   // 送信後に開くInstagram（要確認）
+  TIMEOUT_MS: 20000
+};
+
+/* 選択肢：value は保存用の安定した項目名、label は表示用 */
+const OPT = {
+  consultation_types: [
+    ["cost_review","料金を見直したい"],["replace","買い替えを考えている"],["return_or_keep","返却するか使い続けるか迷っている"],
+    ["setup_transfer","操作・設定・データ移行"],["kids_phone","子どものスマホ"],["other","その他"]],
+  device_condition: [["ok","問題なし"],["battery","電池の減りが早い"],["damage","画面割れ・破損"],["storage","容量が足りない"],["other","その他"]],
+  return_program: [["using","利用中"],["not_using","利用していない"],["unknown","わからない"]],
+  preference: [["keep","使い続けたい"],["replace","買い替えたい"],["compare","比べて決めたい"]],
+  carrier_switch: [["ok","乗り換えてもよい"],["avoid","できれば避けたい"],["discuss","相談して決めたい"]],
+  payment: [["lump","一括"],["installment","分割"],["discuss","相談して決めたい"]],
+  future_return: [["ok","返却してもよい"],["keep","手元に残したい"],["undecided","まだ決めていない"]],
+  relation: ["ご本人","配偶者","子ども","親","きょうだい","祖父母","その他"]
+};
+const DETAIL_TYPES = ["cost_review","replace","return_or_keep"];
+const CONTACT = {
+  instagram:{label:"InstagramのDM", field:"Instagramのユーザーネーム", ph:"例：@hanako_123", help:""},
+  line:{label:"LINE", field:"LINEでのお名前", ph:"例：はなこ（やり取りしている名前）", help:"すでにやり取りしているLINEのお名前を入力してください。IDや電話番号は不要です。"},
+  email:{label:"メール", field:"メールアドレス", ph:"例：hanako@example.com", help:""}
+};
+const MAX_PEOPLE = 6;
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const labelOf = (list, v) => (list.find(x => x[0] === v) || [, ""])[1];
+const store = {
+  get(){ try { return JSON.parse(sessionStorage.getItem("hearing-draft") || "null"); } catch(e){ return null; } },
+  set(v){ try { sessionStorage.setItem("hearing-draft", JSON.stringify(v)); } catch(e){} },
+  clear(){ try { sessionStorage.removeItem("hearing-draft"); } catch(e){} }
+};
+
+/* ---------- 選択肢の描画 ---------- */
+$("#types").innerHTML = OPT.consultation_types.map(([v,l]) => `<label class="opt-box"><input type="checkbox" name="consultation_types" value="${v}">${l}</label>`).join("");
+$("#condition").innerHTML = OPT.device_condition.map(([v,l]) => `<label class="opt-box"><input type="checkbox" name="device_condition" value="${v}">${l}</label>`).join("");
+$$("[data-radio]").forEach(box => {
+  const k = box.dataset.radio;
+  box.innerHTML = OPT[k].map(([v,l]) => `<label class="opt-box"><input type="radio" name="${k}" value="${v}">${l}</label>`).join("");
+});
+if (!CONFIG.ENDPOINT) $("#previewFlag").hidden = false;
+
+/* ---------- 対象の方 ---------- */
+const personHTML = (i, p = {}) => `<div class="person" data-i="${i}">
+  <div class="person-head"><span>対象の方 ${i + 1}</span>${i > 0 ? `<button class="link-btn" type="button" data-remove>削除</button>` : ""}</div>
+  <div class="person-grid">
+    <label>呼び名<input class="inp" data-k="name" maxlength="30" value="${esc(p.name)}" placeholder="例：母"></label>
+    <label>続柄<select class="inp" data-k="relation">${OPT.relation.map(r => `<option ${p.relation === r ? "selected" : ""}>${r}</option>`).join("")}</select></label>
+    <label class="full">今の機種<span class="help" style="font-weight:500">（わかれば）</span><input class="inp" data-k="device" maxlength="60" value="${esc(p.device)}" placeholder="例：らくらくスマートフォン"></label>
+  </div></div>`;
+const renderPeople = list => {
+  $("#people").innerHTML = list.map((p, i) => personHTML(i, p)).join("");
+  $("#addPerson").hidden = list.length >= MAX_PEOPLE;
+};
+const readPeople = () => $$("#people .person").map(el => ({
+  name: el.querySelector('[data-k="name"]').value.trim(),
+  relation: el.querySelector('[data-k="relation"]').value,
+  device: el.querySelector('[data-k="device"]').value.trim()
+}));
+$("#addPerson").onclick = () => { const l = readPeople(); l.push({relation:"その他"}); renderPeople(l); save(); $$("#people .person").at(-1).querySelector("input").focus(); };
+$("#people").addEventListener("click", e => { if (e.target.matches("[data-remove]")) { const i = +e.target.closest(".person").dataset.i; const l = readPeople(); l.splice(i, 1); renderPeople(l); save(); } });
+
+/* ---------- 表示の切り替え ---------- */
+const val = name => (document.querySelector(`input[name="${name}"]:checked`) || {}).value || "";
+const vals = name => $$(`input[name="${name}"]:checked`).map(i => i.value);
+function syncContact(){
+  const c = CONTACT[val("contact_method")];
+  $("#handleLabel").textContent = c.field; $("#handle").placeholder = c.ph;
+  $("#handle").type = val("contact_method") === "email" ? "email" : "text";
+  $("#handleHelp").textContent = c.help; $("#handleHelp").hidden = !c.help;
+}
+function syncTarget(){
+  const t = val("target");
+  $("#peopleWrap").hidden = t === "self";
+  if (t !== "self" && !$$("#people .person").length) renderPeople(t === "multiple" ? [{relation:"ご本人"},{relation:"その他"}] : [{relation:"親"}]);
+}
+function syncDetail(){ $("#detail").hidden = !vals("consultation_types").some(v => DETAIL_TYPES.includes(v)); }
+function syncUnknown(){
+  $("#cost").disabled = $("#costUnknown").checked; $("#data").disabled = $("#dataUnknown").checked;
+}
+document.addEventListener("change", e => {
+  const n = e.target.name;
+  if (n === "contact_method") syncContact();
+  if (n === "target") syncTarget();
+  if (n === "consultation_types") syncDetail();
+  if (n === "device_condition" && e.target.checked) {          // 「問題なし」と他は同時に選ばない
+    if (e.target.value === "ok") $$('input[name="device_condition"]').forEach(i => { if (i.value !== "ok") i.checked = false; });
+    else $('input[name="device_condition"][value="ok"]').checked = false;
+  }
+  if (e.target.id === "costUnknown" || e.target.id === "dataUnknown") syncUnknown();
+  save();
+});
+document.addEventListener("input", () => save());
+
+/* ---------- 画面の移動 ---------- */
+let step = 0;
+function go(n){
+  step = n;
+  for (let i = 0; i <= 4; i++) $("#s" + i).hidden = i !== n;
+  const inForm = n >= 1 && n <= 3;
+  $("#progress").hidden = !inForm; $("#progressLabel").hidden = !inForm;
+  if (inForm) {
+    $$("#progress span").forEach((s, i) => s.classList.toggle("on", i < n));
+    $("#progressLabel").textContent = `${n} / 3　` + ["", "あなたのこと", "ご相談の内容", "確認"][n];
+  }
+  if (n === 3) buildSummary();
+  window.scrollTo({top: 0});
+}
+$$("[data-go]").forEach(b => b.addEventListener("click", () => go(+b.dataset.go)));
+$$("[data-next]").forEach(b => b.addEventListener("click", () => { if (validate(step)) go(+b.dataset.next); }));
+
+function showErr(id, msg){ const e = $(id); if (msg !== undefined) e.textContent = msg; e.hidden = false; }
+function validate(n){
+  $$(".err").forEach(e => e.hidden = true);
+  let firstBad = null;
+  const bad = (id, el, msg) => { showErr(id, msg); firstBad = firstBad || el; };
+  if (n === 1) {
+    if (!$("#name").value.trim()) bad("#e-name", $("#name"));
+    const h = $("#handle").value.trim(), m = val("contact_method");
+    if (!h) bad("#e-handle", $("#handle"), CONTACT[m].field + "を入力してください。");
+    else if (m === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(h)) bad("#e-handle", $("#handle"), "メールアドレスの形を確かめてください。");
+    if (val("target") !== "self") {
+      const empty = $$('#people [data-k="name"]').find(i => !i.value.trim());
+      if (empty) bad("#e-people", empty);
+    }
+  }
+  if (n === 2 && !vals("consultation_types").length) bad("#e-types", $('input[name="consultation_types"]'));
+  if (firstBad) { firstBad.focus(); return false; }
+  return true;
+}
+
+/* ---------- 回答データ（保存用の安定した項目名） ---------- */
+const num = (id, unk) => {
+  if ($(unk).checked) return {value:null, status:"unknown"};
+  const v = $(id).value.trim();
+  return v === "" ? {value:null, status:"blank"} : {value:Number(v), status:"answered"};
+};
+function collect(){
+  const detail = !$("#detail").hidden;
+  const d = {
+    display_name: $("#name").value.trim(),
+    contact_method: val("contact_method"),
+    contact_handle: $("#handle").value.trim(),
+    target: val("target"),
+    people: val("target") === "self" ? [] : readPeople(),
+    consultation_types: vals("consultation_types"),
+    situation: $("#situation").value.trim(),
+    detail_asked: detail
+  };
+  if (detail) {
+    const cost = num("#cost", "#costUnknown"), data = num("#data", "#dataUnknown");
+    Object.assign(d, {
+      current_carrier: $("#carrier").value || null,
+      current_device: $("#device").value.trim() || null,
+      monthly_cost: cost.value, monthly_cost_status: cost.status,
+      monthly_data: data.value, monthly_data_status: data.status,
+      device_condition: vals("device_condition"),
+      return_program: val("return_program") || null,
+      return_deadline: $("#returnDeadline").value.trim() || null,
+      preference: val("preference") || null,
+      desired_note: $("#wish").value.trim() || null,
+      carrier_switch: val("carrier_switch") || null,
+      payment: val("payment") || null,
+      future_return: val("future_return") || null
+    });
+  }
+  return d;
+}
+
+/* ---------- 確認画面 ---------- */
+function buildSummary(){
+  const d = collect();
+  const row = (k, v) => `<dt>${k}</dt><dd>${v === null || v === undefined || v === "" ? "—" : esc(v)}</dd>`;
+  const numTxt = (v, s, u) => s === "unknown" ? "わからない" : s === "blank" ? "—" : `${v.toLocaleString()}${u}`;
+  const tg = {self:"自分", family:"家族", multiple:"複数人"}[d.target];
+  let html = `<section><h3>あなたのこと<button type="button" data-edit="1">直す</button></h3><dl>
+    ${row("お名前・呼び名", d.display_name)}${row("ご連絡の方法", CONTACT[d.contact_method].label)}${row(CONTACT[d.contact_method].field, d.contact_handle)}${row("相談の対象", tg)}
+    ${d.people.map((p, i) => row(`対象の方 ${i + 1}`, `${p.name}（${p.relation}）${p.device ? "　" + p.device : ""}`)).join("")}</dl></section>
+    <section><h3>ご相談の内容<button type="button" data-edit="2">直す</button></h3><dl>
+    ${row("相談したいこと", d.consultation_types.map(v => labelOf(OPT.consultation_types, v)).join("、"))}${row("今の状況", d.situation)}</dl></section>`;
+  if (d.detail_asked) {
+    html += `<section><h3>わかる範囲で<button type="button" data-edit="2">直す</button></h3><dl>
+      ${row("通信会社", d.current_carrier === "unknown" ? "わからない" : d.current_carrier)}${row("機種", d.current_device)}
+      ${row("月々の支払い", numTxt(d.monthly_cost, d.monthly_cost_status, "円"))}${row("データ使用量", numTxt(d.monthly_data, d.monthly_data_status, "GB"))}
+      ${row("端末の状態", d.device_condition.map(v => labelOf(OPT.device_condition, v)).join("、"))}
+      ${row("返却プログラム", labelOf(OPT.return_program, d.return_program))}${row("返却の案内・期限", d.return_deadline)}
+      ${row("今の気持ち", labelOf(OPT.preference, d.preference))}${row("機種・予算・時期", d.desired_note)}
+      ${row("乗り換え", labelOf(OPT.carrier_switch, d.carrier_switch))}${row("支払い", labelOf(OPT.payment, d.payment))}
+      ${row("将来の返却", labelOf(OPT.future_return, d.future_return))}</dl></section>`;
+  }
+  $("#sum").innerHTML = html;
+  $$("#sum [data-edit]").forEach(b => b.onclick = () => go(+b.dataset.edit));
+}
+
+/* ---------- 送信 ---------- */
+const newKey = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+let clientKey = null, sending = false;
+
+$("#send").addEventListener("click", async () => {
+  if (sending) return;
+  $("#e-agree").hidden = true; $("#e-send").hidden = true;
+  if (!$("#agree").checked) { showErr("#e-agree"); $("#agree").focus(); return; }
+  const answers = collect();
+  clientKey = clientKey || newKey();           // 同じ内容の再送は同じキー → サーバー側で重複にしない
+  const payload = {client_key: clientKey, purpose_confirmed: true, website: $("#website").value, answers};
+
+  if (!CONFIG.ENDPOINT) { showResult("preview", null, answers, payload); return; }
+
+  sending = true; const btn = $("#send"); btn.disabled = true; btn.textContent = "送信中…";
+  const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), CONFIG.TIMEOUT_MS);
+  try {
+    const res = await fetch(CONFIG.ENDPOINT, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload), signal:ctrl.signal});
+    const json = await res.json();
+    if (json && json.ok && json.request_id) { store.clear(); showResult("ok", json.request_id, answers); }
+    else { showErr("#e-send", (json && json.message) || "受付できませんでした。内容を確かめて、もう一度送ってください。"); }
+  } catch (e) {
+    // 届いたかどうか分からない：成功扱いにしない。再送しても同じキーなので二重受付にならない
+    showResult("unknown", null, answers);
+  } finally {
+    clearTimeout(timer); sending = false; btn.disabled = false; btn.textContent = "この内容で送る";
+  }
+});
+
+function summaryText(rid, d){
+  return [`事前確認フォームを送りました。`, rid ? `受付番号：${rid}` : "", `呼び名：${d.display_name}`,
+    `相談したいこと：${d.consultation_types.map(v => labelOf(OPT.consultation_types, v)).join("、")}`].filter(Boolean).join("\n");
+}
+function showResult(kind, rid, d, payload){
+  const ig = d.contact_method === "instagram" && CONFIG.INSTAGRAM_USER;
+  const igBlock = ig ? `<p>DMでのやり取りを続ける場合は、下の文をコピーしてInstagramのDMに貼り付けてください。<br><span class="help">自動では送信されません。</span></p>
+    <div class="copybox" id="copyText">${esc(summaryText(rid, d))}</div>
+    <div class="nav"><button class="btn btn-small" type="button" id="copyBtn">文をコピーする</button>
+    <a class="btn btn-small" href="https://www.instagram.com/${esc(CONFIG.INSTAGRAM_USER)}/" target="_blank" rel="noopener">Instagramを開く</a></div>` : "";
+  const next = {instagram:"InstagramのDM", line:"LINE", email:"メール"}[d.contact_method];
+  let html = "";
+  if (kind === "ok") html = `<div class="mark ok" aria-hidden="true">✓</div><h2>受け付けました</h2><p class="rid">${esc(rid)}</p>
+    <p>内容を確認して、${next}でご連絡します。<br>画像が必要な場合は、あとでお願いすることがあります。</p>${igBlock}`;
+  if (kind === "unknown") html = `<div class="mark wait" aria-hidden="true">？</div><h2>受付を確認できませんでした</h2>
+    <p>通信が途中で切れた可能性があります。<b>まだ受付完了ではありません。</b></p>
+    <p>電波のよい場所で、もう一度送ってください。同じ内容が二重に届くことはありません。</p>
+    <div class="nav"><button class="btn btn-orange" type="button" id="retry">もう一度送る</button><button class="btn" type="button" id="back3">内容にもどる</button></div>`;
+  if (kind === "preview") html = `<div class="mark wait" aria-hidden="true">!</div><h2>プレビューのため、送信していません</h2>
+    <p>送信先（受付GAS）を設定すると、ここに受付番号が表示されます。</p>${igBlock}
+    <details class="data"><summary>送信される予定のデータを見る</summary><pre>${esc(JSON.stringify(payload, null, 2))}</pre></details>
+    <div class="nav"><button class="btn" type="button" id="back3">内容にもどる</button></div>`;
+  $("#result").innerHTML = html; go(4);
+  const cb = $("#copyBtn");
+  if (cb) cb.onclick = async () => {
+    const t = $("#copyText").textContent;
+    try { await navigator.clipboard.writeText(t); cb.textContent = "コピーしました"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("#copyText")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cb.textContent = "選択しました。コピーしてください"; }
+  };
+  const rt = $("#retry"); if (rt) rt.onclick = () => { go(3); $("#send").click(); };
+  const b3 = $("#back3"); if (b3) b3.onclick = () => go(3);
+}
+
+/* ---------- 下書きの保存と復元（このブラウザのタブ内だけ） ---------- */
+function save(){
+  const f = {};
+  $$("main input, main select, main textarea").forEach(el => {
+    if (!el.id && !el.name) return;
+    if (el.closest("#people") || el.id === "website") return;
+    if (el.type === "radio" || el.type === "checkbox") { if (el.name) { if (el.checked) (f[el.name] = f[el.name] || []).push(el.value); } else f[el.id] = el.checked; }
+    else f[el.id] = el.value;
+  });
+  f.__people = $$("#people .person").length ? readPeople() : [];
+  store.set(f);
+}
+(function restore(){
+  const f = store.get();
+  if (f) {
+    Object.entries(f).forEach(([k, v]) => {
+      if (k === "__people") return;
+      const named = $$(`input[name="${k}"]`);
+      if (named.length) named.forEach(i => i.checked = v.includes(i.value));
+      else { const el = document.getElementById(k); if (el) { if (el.type === "checkbox") el.checked = !!v; else el.value = v; } }
+    });
+    if (f.__people && f.__people.length) renderPeople(f.__people);
+  }
+  if (location.hash === "#henkyaku") $('input[name="consultation_types"][value="return_or_keep"]').checked = true;
+  syncContact(); syncTarget(); syncDetail(); syncUnknown();
+})();
+</script>
+</body>
+</html>

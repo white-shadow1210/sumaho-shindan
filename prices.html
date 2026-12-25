@@ -140,6 +140,12 @@ h2{font:900 clamp(1.45rem,4.6vw,2rem)/1.4 var(--f-pop);margin:10px 0 22px;text-w
 @media (max-width:860px){.menus,.plans,.msteps,.fp{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
+.disc{display:flex;gap:14px;align-items:center;background:var(--orange);border:var(--bd);border-radius:18px;box-shadow:var(--sh-xs);padding:14px 18px;margin-bottom:18px}
+.disc-badge{flex:none;background:#fff;border:var(--bd);border-radius:999px;padding:.2em 1em;font:900 .95rem var(--f-pop)}
+.disc b{display:block;font:900 1.05rem/1.5 var(--f-pop)}
+.disc p{margin:4px 0 0;font-size:.9rem;font-weight:700}
+@media (max-width:520px){.disc{flex-direction:column;align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -196,7 +202,7 @@ h2{font:900 clamp(1.45rem,4.6vw,2rem)/1.4 var(--f-pop);margin:10px 0 22px;text-w
         <div class="time-badge">目安：60分〜90分</div>
         <span class="menu-name">プラン見直し・最適化診断</span>
         <span class="menu-price">¥5,500 <small>(税込)</small></span>
-        <div class="menu-desc">現状の固定費を分析し、最適なプランのご提案。契約のサポートをします。</div>
+        <div class="menu-desc">現状の固定費を分析し、最適なプランのご提案。契約のサポートをします。スマホだけでなく、ご自宅の光回線との組み合わせ（セット割など）も確認します。</div>
       </div>
       <div class="card">
         <div class="time-badge">目安：90分〜120分</div>
@@ -220,19 +226,20 @@ h2{font:900 clamp(1.45rem,4.6vw,2rem)/1.4 var(--f-pop);margin:10px 0 22px;text-w
     <h2><span class="nb">ご夫婦のスマホも、</span><span class="nb">ご自宅のネット回線も。</span></h2>
     <div class="multi">
       <div class="case"><b>たとえば</b>ご夫婦それぞれのスマホの見直しと、ご自宅のネット回線（光回線など）の見直しを、まとめてご相談いただく場合。</div>
+      <div class="disc"><span class="disc-badge">まとめ割</span><div><b>同時に2件以上のご依頼で、合計から10%OFF</b><p>たとえば、ご夫婦それぞれのプラン見直し（2件）と、ご自宅の光回線の見直し（1件）を一度にご依頼いただくと3件。スポットメニューの合計金額から10%割引します。</p></div></div>
       <p class="lead" style="margin-bottom:16px">スマホとネット回線は、組み合わせで割引が変わることがあります。ばらばらに見るより、一緒に見たほうが整理しやすいため、まとめてのご相談も歓迎です。</p>
       <ol class="msteps">
         <li><b>まずLINEで、お困りごとを全部書き出す</b><p>順番や優先度は、うまくまとまっていなくて大丈夫です。ここまで無料です。</p></li>
-        <li><b>必要な内容と、合計の料金をお伝えする</b><p>人数・件数に合わせてメニューの組み合わせを整理し、作業の前に合計をお見積りします。</p></li>
+        <li><b>必要な内容と、合計の料金をお伝えする</b><p>人数・件数に合わせてメニューの組み合わせを整理し、まとめ割（10%OFF）を適用した合計を、作業の前にお見積りします。</p></li>
         <li><b>ご納得いただけた分だけ進める</b><p>全部をお願いする必要はありません。必要な分だけ、順番にでも大丈夫です。</p></li>
       </ol>
       <ul>
         <li>ご夫婦・ご家族の分は、同じ時間の中で一緒に確認できます。</li>
         <li>ネット回線は、いまの契約とスマホの組み合わせで、割引が活かせているかを整理します。</li>
         <li>お申し込みの手続きは、ご本人の操作で、横で一緒に確認しながら進めます。</li>
-        <li>下の顧問プランにご加入の方は、スポットメニューがすべて20%OFFです。</li>
+        <li>下の月額プラン（個人・ご家族）にご加入の方は、スポットメニューがすべて20%OFFです。</li>
       </ul>
-      <p class="note">※件数・内容によって合計は変わります。必ず作業を始める前に、合計金額をお伝えします。</p>
+      <p class="note">※まとめ割は、ご依頼いただく時点で複数のメニュー（人数・回線ごとに1件）をまとめてお申し込みいただいた場合に限ります。1件のみのご依頼や、後日の追加分は対象外です。<br>※月額プランの20%OFFとは併用できません。月額プランの方は、割引率の大きい20%OFFが適用されます。<br>※件数・内容によって合計は変わります。必ず作業を始める前に、合計金額をお伝えします。</p>
       <div class="ctas">
         <a class="btn btn-line" href="https://lin.ee/RrDsy9J" target="_blank" rel="noopener">まとめてLINEで相談する</a>
         <a class="btn btn-ghost" href="reserve.html" target="_blank" rel="noopener">WEB予約・空き状況</a>
@@ -243,7 +250,7 @@ h2{font:900 clamp(1.45rem,4.6vw,2rem)/1.4 var(--f-pop);margin:10px 0 22px;text-w
 
 <section class="blk" data-bg="pale">
   <div class="wrap">
-    <span class="eyebrow">スマホの顧問料（月額）</span>
+    <span class="eyebrow">月額プラン</span>
     <h2><span class="nb">ずっと近くにいる、</span><span class="nb">かかりつけとして。</span></h2>
     <div class="sub-container">
       <div class="sub-title">継続サポートプラン</div>

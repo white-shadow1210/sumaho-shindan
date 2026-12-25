@@ -3,66 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>スマホ相談士 - 無料スマホ診断</title>
+<title>無料スマホ診断 | 街のスマホ相談士</title>
+<meta name="description" content="8つの質問に1分ほどで答えるだけ。街のスマホ相談士が、スマホ料金の見直しポイントをまとめた『スマホカルテ』をLINEでお届けします。売り込みはしません。">
+<meta name="theme-color" content="#F4D21A">
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  body { font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Meiryo', sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; -webkit-text-size-adjust: 100%; }
-  .container { max-width: 480px; margin: 0 auto; background-color: #ffffff; min-height: 100vh; box-shadow: 0 0 10px rgba(0,0,0,0.05); overflow-x: hidden; position: relative; }
-  .header-image-area { width: 100%; text-align: center; border-bottom: 2px solid #82c4c3; }
-  .header-image-area img { max-width: 100%; height: auto; display: block; }
-  .guidelines { background-color: #f9fdfd; border: 1px solid #82c4c3; padding: 25px 20px; margin: 20px; border-radius: 8px; text-align: center; }
-  .guidelines h3 { margin: 0 0 5px 0; font-size: 1.2rem; color: #1a2a40; }
-  .guidelines .sub-title { display: block; font-size: 0.85rem; color: #82c4c3; font-weight: bold; margin-bottom: 20px; }
-  .guideline-item { margin-bottom: 20px; }
-  .guideline-item strong { display: block; font-size: 1.2rem; color: #1a2a40; margin-bottom: 8px; }
-  .guideline-item p { font-size: 0.95rem; margin: 0; }
-  .step-container { padding: 0 20px 40px 20px; display: none; opacity: 0; transition: opacity 0.3s; width: 100%; }
-  .step-container.active { display: flex; flex-direction: column; align-items: center; opacity: 1; }
-  .step-badge { display: inline-block; background-color: #82c4c3; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-top: 20px; margin-bottom: 10px; }
-  .step-icon { font-size: 3rem; margin: 10px 0; }
-  .question-title { font-size: 1.2rem; font-weight: bold; color: #1a2a40; margin-bottom: 25px; text-align: center; width: 100%; }
-  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
-  .option-btn, .checkbox-label { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: 75px; padding: 10px; background-color: #ffffff; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; font-weight: bold; color: #333; cursor: pointer; transition: all 0.2s; text-align: center; }
-  .full-width { grid-column: span 2; }
-  .btn-docomo  { border-color: #CC0033; color: #CC0033; }
-  .btn-au      { border-color: #F04E23; color: #F04E23; }
-  .btn-sb      { border-color: #333333; color: #333333; }
-  .btn-rakuten { border-color: #FF0099; color: #FF0099; }
-  .btn-uq      { border-color: #00A0E9; color: #00A0E9; }
-  .btn-ym      { border-color: #E40046; color: #E40046; }
-  .option-btn:active, .checkbox-label.checked { background-color: #f0f8f8; transform: scale(0.98); }
-  .checkbox-label.checked { border-color: #82c4c3; border-width: 3px; color: #1a2a40; }
-  input[type="checkbox"] { display: none; }
-  .option-sub { font-size: 0.7rem; font-weight: normal; color: #666; margin-top: 4px; }
-  .next-btn, .finish-btn { width: 100%; margin-top: 30px; padding: 16px; background-color: #1a2a40; color: #ffffff; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer; align-self: stretch; }
-  .back-btn { display: block; margin: 30px auto 0; color: #666; text-decoration: underline; background: none; border: none; font-size: 0.9rem; cursor: pointer; }
-  #loading { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); z-index: 100; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; color: #1a2a40; }
+/* 無料スマホ診断 × 相談会LPのPOPテイスト。フォーム動作(JS)は変更せず、見た目だけを差し替える。 */
+:root{
+  color-scheme:light;
+  --yellow:#F4D21A; --yellow-soft:#FFF1A8; --green:#2F6B55; --green-deep:#22513F; --green-pale:#E4EFE8;
+  --orange:#F08A24; --orange-deep:#C9660A; --ink:#1E1E1E; --paper:#FFFDF6; --cream:#FBF6E4; --muted:#55524A; --line-green:#06C755;
+  --f-pop:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  --bd:3px solid var(--ink); --sh:6px 6px 0 var(--ink); --sh-s:4px 4px 0 var(--ink); --sh-xs:3px 3px 0 var(--ink);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--yellow)}
+body{margin:0;font-family:var(--f-body);font-weight:500;color:var(--ink);line-height:1.8;-webkit-text-size-adjust:100%;
+  background-color:var(--yellow);background-image:radial-gradient(rgba(30,30,30,.08) 1.6px,transparent 1.7px);background-size:20px 20px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,.checkbox-label:focus-within{outline:3px solid var(--orange);outline-offset:3px}
 
-  /* ★ 電話番号入力欄スタイル */
-  .tel-input-wrap { width: 100%; margin-bottom: 16px; }
-  .tel-input-label { font-size: 0.9rem; color: #1a2a40; font-weight: bold; margin-bottom: 6px; display: block; }
-  .tel-input-sub { font-size: 0.75rem; color: #888; margin-bottom: 8px; }
-  .tel-input { width: 100%; padding: 14px; border: 2px solid #82c4c3; border-radius: 8px; font-size: 1.1rem; text-align: center; letter-spacing: 0.05em; }
-  .tel-input:focus { outline: none; border-color: #249496; box-shadow: 0 0 0 3px rgba(130,196,195,0.2); }
-  .tel-note { font-size: 0.72rem; color: #999; margin-top: 6px; text-align: center; }
+.container{max-width:560px;margin:0 auto;background:var(--paper);min-height:100vh;border-left:var(--bd);border-right:var(--bd);overflow-x:hidden;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--green);border-bottom:var(--bd);padding:9px 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:900 1.05rem var(--f-pop);letter-spacing:.04em}
+.brand img{width:38px;height:38px;background:var(--paper);border:2px solid var(--ink);border-radius:50%;padding:3px;display:block}
+.topbar .tag{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:999px;font:900 .72rem var(--f-pop);padding:.1em .9em;white-space:nowrap}
 
-  /* ★ LIFF取得状況バッジ */
-  .liff-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px; }
-  .liff-badge.ok  { background: #e8f7f7; color: #249496; border: 1px solid #82c4c3; }
-  .liff-badge.ng  { background: #fff0f0; color: #888; border: 1px solid #ddd; }
+#top-message{padding:10px 20px 14px;text-align:center}
+.ribbon-wrap{text-align:center;padding-top:28px}
+.ribbon{display:inline-block;background:var(--green);color:#fff;font:800 .9rem var(--f-pop);letter-spacing:.08em;padding:.35em 1.6em .4em;transform:rotate(-2deg);box-shadow:var(--sh-xs);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);margin-bottom:4px}
+#top-message p{margin:0}
+#top-message p:first-of-type{font:900 clamp(1.5rem,6.4vw,2rem)/1.4 var(--f-pop)}
+#top-message p:nth-of-type(2){margin-top:14px;font-weight:700;color:var(--ink);font-size:1rem}
+#top-message strong{background:linear-gradient(transparent 62%,var(--yellow) 62%);color:var(--ink)!important;border-bottom:0!important;padding:0 .1em}
+
+.guidelines{background:#fff;border:var(--bd);border-radius:22px;box-shadow:var(--sh-s);padding:22px 20px;margin:18px 20px 26px;text-align:center}
+.guidelines h3{margin:0;font:900 1.2rem var(--f-pop)}
+.guidelines .sub-title{display:inline-block;background:var(--ink);color:var(--yellow);font:800 .7rem var(--f-pop);letter-spacing:.14em;padding:.2em 1em;border-radius:999px;margin:8px 0 18px}
+.guideline-item{margin-bottom:16px;text-align:left;background:var(--green-pale);border:var(--bd);border-radius:16px;padding:12px 16px}
+.guideline-item:last-child{margin-bottom:0}
+.guideline-item strong{display:block;font:900 1rem var(--f-pop);color:var(--green-deep);margin-bottom:2px}
+.guideline-item p{font-size:.9rem;margin:0}
+
+.step-container{padding:0 20px 40px;display:none;opacity:0;transition:opacity .3s;width:100%}
+.step-container.active{display:flex;flex-direction:column;align-items:center;opacity:1}
+.step-badge{display:inline-block;background:var(--ink);color:var(--yellow);padding:.1em 1.1em;border-radius:999px;font:800 .8rem/1.8 var(--f-pop);letter-spacing:.1em;margin:26px 0 8px}
+.step-icon{font-size:2.6rem;margin:4px 0;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.18))}
+.question-title{font:900 1.2rem/1.6 var(--f-pop);margin-bottom:22px;text-align:center;width:100%;text-wrap:balance}
+.question-title span{font-family:var(--f-body)!important;color:var(--muted)}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.option-btn,.checkbox-label{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:68px;padding:10px;background:#fff;border:var(--bd);border-radius:18px;box-shadow:var(--sh-xs);font:800 1rem/1.5 var(--f-pop);color:var(--ink);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;text-align:center}
+.option-btn:hover,.checkbox-label:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.option-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink);background:var(--yellow-soft)}
+.full-width{grid-column:span 2}
+.btn-docomo{color:#CC0033}.btn-au{color:#E04418}.btn-sb{color:#333}.btn-rakuten{color:#D4007F}.btn-uq{color:#0083BC}.btn-ym{color:#C8003B}
+.checkbox-label.checked{background:var(--yellow);transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.checkbox-label.checked::before{content:"✓ ";font-weight:900}
+.checkbox-label{flex-direction:row;gap:.2em}
+input[type="checkbox"]{display:none}
+.option-sub{display:block;font:500 .72rem var(--f-body);color:var(--muted);margin-top:2px}
+.next-btn,.finish-btn{width:100%;margin-top:28px;min-height:56px;padding:.6em 1em;background:var(--green);color:#fff;border:var(--bd);border-radius:999px;box-shadow:var(--sh-s);font:800 1.05rem var(--f-pop);cursor:pointer;align-self:stretch;transition:transform .12s ease,box-shadow .12s ease}
+.finish-btn{background:var(--line-green)}
+.next-btn:active,.finish-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.back-btn{display:block;margin:26px auto 0;color:var(--muted);text-decoration:underline;background:none;border:none;font:700 .9rem var(--f-body);cursor:pointer;padding:6px 10px}
+
+.field-note{font-size:.88rem;color:var(--muted);line-height:1.7;text-align:left;margin:0 0 10px;font-weight:700}
+.field{width:100%;padding:12px 14px;border:var(--bd);border-radius:14px;font:500 1rem var(--f-body);background:#fff;color:var(--ink)}
+.field:focus{outline:3px solid var(--orange);outline-offset:2px}
+textarea.field{resize:none}
+.name-box{padding:18px;background:var(--yellow-soft);border:var(--bd);border-radius:18px;box-shadow:var(--sh-xs);width:100%;text-align:left}
+.name-box .ttl{margin:0 0 8px;font:900 1rem var(--f-pop)}
+.name-box p.d{margin:0 0 12px;font-size:.88rem;line-height:1.7}
+
+.tel-input-wrap{width:100%;margin-bottom:16px}
+.tel-input-label{font:900 .95rem var(--f-pop);margin-bottom:6px;display:block}
+.tel-input-sub{font-size:.8rem;color:var(--muted);margin:0 0 8px}
+.tel-input{width:100%;padding:14px;border:var(--bd);border-radius:14px;font-size:1.1rem;text-align:center;letter-spacing:.05em;background:#fff}
+.tel-input:focus{outline:3px solid var(--orange);outline-offset:2px}
+.tel-note{font-size:.76rem;color:var(--muted);margin-top:6px;text-align:center}
+
+.liff-badge{display:inline-flex;align-items:center;gap:6px;font:800 .76rem var(--f-pop);padding:.25em 1em;border-radius:999px;margin-bottom:10px;border:2px solid var(--ink)}
+.liff-badge.ok{background:var(--green-pale);color:var(--green-deep)}
+.liff-badge.ng{background:#fff;color:var(--muted)}
+
+/* 送信中・完了の表示（JSが組み立てる要素を、CSSだけでPOPに合わせる） */
+#loading{display:none;position:fixed;inset:0;background:rgba(255,253,246,.9);z-index:100;flex-direction:column;align-items:center;justify-content:center;font:800 1rem var(--f-pop);color:var(--ink)}
+#loading>div{background:#fff!important;border:var(--bd)!important;border-radius:22px!important;box-shadow:var(--sh)!important;max-width:380px!important}
+#loading-status{color:var(--ink)!important;font:900 1.1rem var(--f-pop)!important}
+#guide-area{background:var(--yellow-soft)!important;border:3px dashed var(--ink)!important;border-radius:16px!important}
+#guide-area p{color:var(--ink)!important}
+#loading button{background:var(--line-green)!important;color:#fff!important;border:var(--bd)!important;border-radius:999px!important;box-shadow:var(--sh-xs)!important;font:800 1rem var(--f-pop)!important;padding:.8em 1em!important}
+
+.site-footer{background:var(--ink);color:#E9E3CF;padding:26px 16px 40px;text-align:center;margin-top:30px;border-top:var(--bd)}
+.site-footer a{color:#fff;margin:0 8px;font-size:.8rem}
+.site-footer .copy{font-size:.72rem;margin-top:8px;opacity:.85}
+@media (max-width:420px){.options-grid{gap:12px}.option-btn,.checkbox-label{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="container">
   <div id="loading">🔄 診断結果を送信中...</div>
-  <div class="header-image-area"></div>
+  <header class="topbar">
+    <a class="brand" href="machi-sumaho-soudanshi.html"><img src="img/logo-sm.webp" alt="" width="38" height="38">街のスマホ相談士</a>
+    <span class="tag">無料スマホ診断</span>
+  </header>
 
-  <div id="top-message" style="padding: 25px 20px 10px; text-align: center; color: #1a2a40;">
-    <p style="margin: 0; font-weight: bold; font-size: 1.15rem; line-height: 1.5;">
+  <div class="ribbon-wrap"><span class="ribbon">1分でおわる・無料</span></div>
+  <div id="top-message">
+    <p>
       そのスマホプラン、<br>今のあなたに最適ですか？
     </p>
-    <p style="margin: 15px 0 0; font-size: 0.9rem; color: #555; line-height: 1.7; text-align: center;">
+    <p>
       1分で終わる簡単な質問に答えるだけで、<br>
       プロのスマホ相談士があなたの<br>
       <strong>「家計の節約ポイント」</strong>を診断！<br>
@@ -181,15 +237,15 @@
     <div class="step-badge">Step 8 / 8</div><span class="step-icon">✍️</span>
     <div class="question-title">具体的なご相談内容を<br>お聞かせください</div>
     <div style="width:100%;margin-bottom:20px;">
-      <p style="font-size:0.85rem;color:#555;line-height:1.5;text-align:left;margin-bottom:10px;">
+      <p class="field-note">
         ※現在の状況や、特に困っていること、ご希望などがあれば自由にご記入ください。空欄でも構いません。
       </p>
-      <textarea id="detail-text" rows="4" placeholder="例：iPhone15にしたいけど安く買える場所が知りたい、LINEの引き継ぎだけお願いしたい、など" style="width:100%;padding:12px;border:2px solid #ddd;border-radius:6px;font-size:1rem;resize:none;"></textarea>
+      <textarea id="detail-text" class="field" rows="4" placeholder="例：iPhone15にしたいけど安く買える場所が知りたい、LINEの引き継ぎだけお願いしたい、など"></textarea>
     </div>
-    <div style="padding:20px;background-color:#f0f8f8;border-radius:10px;width:100%;text-align:left;border:1px solid #82c4c3;">
-      <p style="margin:0 0 10px 0;font-weight:bold;color:#1a2a40;font-size:0.95rem;">【最後にお願い】</p>
-      <p style="margin:0 0 15px 0;font-size:0.85rem;color:#555;line-height:1.4;">LINEであなた専用の『スマホカルテ』とご案内をお送りします。<strong>お名前（フルネーム）</strong>を教えてください。</p>
-      <input type="text" id="name" placeholder="例：山田　太郎(フルネームでご入力ください)" style="width:100%;padding:12px;border:2px solid #ddd;border-radius:6px;font-size:1rem;">
+    <div class="name-box">
+      <p class="ttl">【最後にお願い】</p>
+      <p class="d">LINEであなた専用の『スマホカルテ』とご案内をお送りします。<strong>お名前（フルネーム）</strong>を教えてください。</p>
+      <input type="text" id="name" class="field" placeholder="例：山田　太郎(フルネームでご入力ください)">
     </div>
 
     <!-- ★ 電話番号入力欄 -->
@@ -481,27 +537,12 @@
 </script>
 
 <!-- ★ 共通フッター(プライバシーポリシー・利用規約) -->
-<footer style="
-    background: #f8f9fa;
-    padding: 20px 16px;
-    text-align: center;
-    border-top: 1px solid #e2e8f0;
-    margin-top: 30px;
-">
-    <div style="font-size: 0.78rem; color: #718096; line-height: 1.8;">
-        <a href="https://white-shadow1210.github.io/sumaho-shindan/terms.html" 
-           style="color: #249496; text-decoration: none; margin: 0 10px;">
-            利用規約・プライバシーポリシー
-        </a>
-        <span style="color: #cbd5e0;">|</span>
-        <a href="https://white-shadow1210.github.io/sumaho-shindan/terms.html#s15" 
-           style="color: #249496; text-decoration: none; margin: 0 10px;">
-            特定商取引法に基づく表記
-        </a>
-    </div>
-    <div style="font-size: 0.7rem; color: #a0aec0; margin-top: 8px;">
-        © 2026 スマホ相談士 西舘
-    </div>
+<footer class="site-footer">
+  <div>
+    <a href="https://white-shadow1210.github.io/sumaho-shindan/terms.html">利用規約・プライバシーポリシー</a>
+    <a href="https://white-shadow1210.github.io/sumaho-shindan/terms.html#s15">特定商取引法に基づく表記</a>
+  </div>
+  <div class="copy">© 2026 街のスマホ相談士</div>
 </footer>
 
 </body>
